@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embroidered Silk Suit - Nureh</title>
+    
+    <!-- Tailwind CSS & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    
+    <style>
+        .image-gallery-thumbs .swiper-slide {
+            opacity: 0.4;
+        }
+        .image-gallery-thumbs .swiper-slide-thumb-active {
+            opacity: 1;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .size-guide-table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .size-guide-table th, .size-guide-table td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-900">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white border-b">
+    <!-- Same Header -->
+</header>
+
+<!-- Product Detail -->
+<div class="container mx-auto px-4 py-8">
+    
+    <!-- Breadcrumb -->
+    <nav class="mb-8">
+        <ol class="flex items-center space-x-2 text-sm">
+            <li><a href="index.html" class="text-gray-500 hover:text-black">Home</a></li>
+            <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+            <li><a href="shop.html" class="text-gray-500 hover:text-black">Shop</a></li>
+            <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+            <li><a href="unstitched.html" class="text-gray-500 hover:text-black">Unstitched</a></li>
+            <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+            <li class="text-black font-medium">Embroidered Silk Suit</li>
+        </ol>
+    </nav>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+        
+        <!-- Product Images -->
+        <div>
+            <!-- Main Image -->
+            <div class="swiper main-image mb-4">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                             alt="Product Front" 
+                             class="w-full h-auto">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                             alt="Product Back" 
+                             class="w-full h-auto">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                             alt="Product Detail" 
+                             class="w-full h-auto">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                             alt="Product Closeup" 
+                             class="w-full h-auto">
+                    </div>
+                </div>
+                <!-- Navigation -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+            
+            <!-- Thumbnails -->
+            <div class="swiper thumbnail-images">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Thumbnail 1" 
+                             class="w-full h-24 object-cover cursor-pointer">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Thumbnail 2" 
+                             class="w-full h-24 object-cover cursor-pointer">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Thumbnail 3" 
+                             class="w-full h-24 object-cover cursor-pointer">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                             alt="Thumbnail 4" 
+                             class="w-full h-24 object-cover cursor-pointer">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Video Tour -->
+            <div class="mt-8">
+                <div class="relative group cursor-pointer" onclick="openVideoModal()">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                         alt="Video Thumbnail" 
+                         class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-all">
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-play text-black text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-600 mt-2">Watch Product Tour</p>
+            </div>
+        </div>
+        
+        <!-- Product Info -->
+        <div>
+            <!-- Badges -->
+            <div class="flex items-center space-x-3 mb-4">
+                <span class="bg-black text-white text-xs px-3 py-1">Bestseller</span>
+                <span class="bg-green-100 text-green-800 text-xs px-3 py-1">In Stock</span>
+                <span class="bg-red-100 text-red-800 text-xs px-3 py-1">Limited Edition</span>
+            </div>
+            
+            <!-- Title & Rating -->
+            <h1 class="text-3xl font-serif mb-2">Embroidered Silk Suit</h1>
+            <div class="flex items-center mb-6">
+                <div class="flex text-yellow-400 mr-3">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <span class="text-gray-600">4.7 (124 reviews)</span>
+                <span class="mx-3 text-gray-300">|</span>
+                <span class="text-green-600"><i class="fas fa-check-circle mr-1"></i> 152 sold</span>
+            </div>
+            
+            <!-- Price -->
+            <div class="mb-8">
+                <div class="flex items-center space-x-4">
+                    <span class="text-3xl font-bold">PKR 25,000</span>
+                    <span class="text-xl text-gray-400 line-through">PKR 35,000</span>
+                    <span class="bg-red-100 text-red-800 px-3 py-1 rounded text-sm font-medium">Save 28%</span>
+                </div>
+                <p class="text-gray-600 text-sm mt-2">Inclusive of all taxes</p>
+            </div>
+            
+            <!-- Description -->
+            <div class="mb-8">
+                <p class="text-gray-700 mb-4">
+                    Experience luxury with this exquisite embroidered silk suit. Crafted with premium pure silk fabric and intricate hand embroidery, this 3-piece set is perfect for weddings, parties, and special occasions.
+                </p>
+                <ul class="space-y-2">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span>100% Pure Silk Fabric</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span>Hand Embroidered Zari Work</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span>Comes with Dupatta & Bottoms</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-green-500 mr-3"></i>
+                        <span>Ready to Wear or Custom Tailoring Available</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Size Selection -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <label class="font-medium">Select Size</label>
+                    <a href="#size-guide" class="text-sm text-gray-600 hover:text-black">Size Guide</a>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <label class="size-option">
+                        <input type="radio" name="size" class="hidden" value="S">
+                        <span class="block border px-6 py-3 text-center cursor-pointer hover:border-black">S</span>
+                    </label>
+                    <label class="size-option">
+                        <input type="radio" name="size" class="hidden" value="M" checked>
+                        <span class="block border px-6 py-3 text-center cursor-pointer bg-black text-white border-black">M</span>
+                    </label>
+                    <label class="size-option">
+                        <input type="radio" name="size" class="hidden" value="L">
+                        <span class="block border px-6 py-3 text-center cursor-pointer hover:border-black">L</span>
+                    </label>
+                    <label class="size-option">
+                        <input type="radio" name="size" class="hidden" value="XL">
+                        <span class="block border px-6 py-3 text-center cursor-pointer hover:border-black">XL</span>
+                    </label>
+                    <label class="size-option">
+                        <input type="radio" name="size" class="hidden" value="XXL">
+                        <span class="block border px-6 py-3 text-center cursor-pointer hover:border-black">XXL</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Color Selection -->
+            <div class="mb-8">
+                <label class="font-medium mb-4 block">Select Color</label>
+                <div class="flex space-x-4">
+                    <label class="color-option">
+                        <input type="radio" name="color" class="hidden" value="red" checked>
+                        <span class="block w-12 h-12 rounded-full bg-red-500 cursor-pointer border-2 border-gray-800"></span>
+                        <span class="text-xs text-center mt-2 block">Red</span>
+                    </label>
+                    <label class="color-option">
+                        <input type="radio" name="color" class="hidden" value="black">
+                        <span class="block w-12 h-12 rounded-full bg-black cursor-pointer border border-gray-300"></span>
+                        <span class="text-xs text-center mt-2 block">Black</span>
+                    </label>
+                    <label class="color-option">
+                        <input type="radio" name="color" class="hidden" value="blue">
+                        <span class="block w-12 h-12 rounded-full bg-blue-500 cursor-pointer border border-gray-300"></span>
+                        <span class="text-xs text-center mt-2 block">Blue</span>
+                    </label>
+                    <label class="color-option">
+                        <input type="radio" name="color" class="hidden" value="green">
+                        <span class="block w-12 h-12 rounded-full bg-green-500 cursor-pointer border border-gray-300"></span>
+                        <span class="text-xs text-center mt-2 block">Green</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Quantity & Add to Cart -->
+            <div class="mb-8">
+                <div class="flex items-center space-x-6">
+                    <!-- Quantity -->
+                    <div class="flex items-center border rounded">
+                        <button class="px-4 py-3 hover:bg-gray-100" id="decrease-qty">-</button>
+                        <input type="number" value="1" min="1" max="10" class="w-16 text-center border-x py-3" id="quantity">
+                        <button class="px-4 py-3 hover:bg-gray-100" id="increase-qty">+</button>
+                    </div>
+                    
+                    <!-- Actions -->
+                    <div class="flex-1 space-x-4">
+                        <button class="flex-1 bg-black text-white py-3 px-8 hover:bg-gray-800 transition-colors" id="add-to-cart">
+                            <i class="fas fa-shopping-bag mr-2"></i> Add to Cart
+                        </button>
+                        <button class="flex-1 border border-black py-3 px-8 hover:bg-black hover:text-white transition-colors" id="buy-now">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Wishlist -->
+                <div class="mt-4">
+                    <button class="text-gray-600 hover:text-black flex items-center">
+                        <i class="far fa-heart mr-2"></i> Add to Wishlist
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Shipping Info -->
+            <div class="border rounded-lg p-6 mb-8">
+                <div class="flex items-start mb-4">
+                    <i class="fas fa-truck text-gray-500 text-xl mr-4 mt-1"></i>
+                    <div>
+                        <h4 class="font-medium mb-1">Free Shipping</h4>
+                        <p class="text-gray-600 text-sm">Free delivery on orders above PKR 5,000</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <i class="fas fa-undo text-gray-500 text-xl mr-4 mt-1"></i>
+                    <div>
+                        <h4 class="font-medium mb-1">Easy Returns</h4>
+                        <p class="text-gray-600 text-sm">14-day return policy. No questions asked.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social Share -->
+            <div>
+                <p class="text-gray-600 mb-3">Share this product:</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-600 hover:text-white">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-pink-600 hover:text-white">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-blue-400 hover:text-white">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-red-500 hover:text-white">
+                        <i class="fab fa-pinterest"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Product Tabs -->
+    <div class="mb-16">
+        <div class="border-b">
+            <div class="flex space-x-8 overflow-x-auto">
+                <button class="tab-btn py-4 px-2 font-medium border-b-2 border-transparent hover:border-gray-300 whitespace-nowrap active" data-tab="description">
+                    Description
+                </button>
+                <button class="tab-btn py-4 px-2 font-medium border-b-2 border-transparent hover:border-gray-300 whitespace-nowrap" data-tab="details">
+                    Product Details
+                </button>
+                <button class="tab-btn py-4 px-2 font-medium border-b-2 border-transparent hover:border-gray-300 whitespace-nowrap" data-tab="size-guide" id="size-guide-tab">
+                    Size Guide
+                </button>
+                <button class="tab-btn py-4 px-2 font-medium border-b-2 border-transparent hover:border-gray-300 whitespace-nowrap" data-tab="reviews">
+                    Reviews (124)
+                </button>
+                <button class="tab-btn py-4 px-2 font-medium border-b-2 border-transparent hover:border-gray-300 whitespace-nowrap" data-tab="shipping">
+                    Shipping & Returns
+                </button>
+            </div>
+        </div>
+        
+        <!-- Tab Contents -->
+        <div class="py-8">
+            <!-- Description Tab -->
+            <div class="tab-content active" id="description-content">
+                <h3 class="text-2xl font-serif mb-6">About This Product</h3>
+                <div class="prose max-w-none">
+                    <p class="mb-4">This exquisite embroidered silk suit is a masterpiece of traditional craftsmanship blended with contemporary design. Each piece is meticulously handcrafted by skilled artisans who have perfected their craft over generations.</p>
+                    
+                    <h4 class="text-xl font-medium mb-3">Fabric & Material</h4>
+                    <ul class="list-disc pl-5 mb-6 space-y-2">
+                        <li>100% Pure Silk - Imported from China</li>
+                        <li>Hand-embroidered Zari work with real silver thread</li>
+                        <li>Delicate sequin and bead embellishments</li>
+                        <li>Premium quality lining for comfort</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-medium mb-3">What's Included</h4>
+                    <ul class="list-disc pl-5 mb-6 space-y-2">
+                        <li>Embroidered Kurta/Top</li>
+                        <li>Matching Bottoms/Pants</li>
+                        <li>Heavily Embroidered Dupatta/Scarf</li>
+                        <li>Matching Embroidered Bag (Optional)</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-medium mb-3">Care Instructions</h4>
+                    <p class="mb-4">Dry clean only. Do not bleach. Iron on low heat. Store in a cool, dry place away from direct sunlight.</p>
+                </div>
+            </div>
+            
+            <!-- Details Tab -->
+            <div class="tab-content" id="details-content">
+                <table class="w-full">
+                    <tr class="border-b">
+                        <td class="py-3 font-medium">Product Type</td>
+                        <td class="py-3">Unstitched 3-Piece Suit</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 font-medium">Fabric</td>
+                        <td class="py-3">100% Pure Silk</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 font-medium">Embroidery</td>
+                        <td class="py-3">Hand Zari Work, Sequins, Beads</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 font-medium">Weight</td>
+                        <td class="py-3">Approx. 1.8 kg</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 font-medium">Country of Origin</td>
+                        <td class="py-3">Pakistan</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 font-medium">SKU</td>
+                        <td class="py-3">NUR-SILK-2024-001</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- Size Guide Tab -->
+            <div class="tab-content" id="size-guide-content">
+                <h3 class="text-2xl font-serif mb-6">Size Guide (Inches)</h3>
+                <div class="overflow-x-auto">
+                    <table class="size-guide-table">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th>Size</th>
+                                <th>Bust</th>
+                                <th>Waist</th>
+                                <th>Hips</th>
+                                <th>Shoulder</th>
+                                <th>Length</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>S</td>
+                                <td>34"</td>
+                                <td>28"</td>
+                                <td>38"</td>
+                                <td>14"</td>
+                                <td>52"</td>
+                            </tr>
+                            <tr>
+                                <td>M</td>
+                                <td>36"</td>
+                                <td>30"</td>
+                                <td>40"</td>
+                                <td>15"</td>
+                                <td>53"</td>
+                            </tr>
+                            <tr>
+                                <td>L</td>
+                                <td>38"</td>
+                                <td>32"</td>
+                                <td>42"</td>
+                                <td>16"</td>
+                                <td>54"</td>
+                            </tr>
+                            <tr>
+                                <td>XL</td>
+                                <td>40"</td>
+                                <td>34"</td>
+                                <td>44"</td>
+                                <td>17"</td>
+                                <td>55"</td>
+                            </tr>
+                            <tr>
+                                <td>XXL</td>
+                                <td>42"</td>
+                                <td>36"</td>
+                                <td>46"</td>
+                                <td>18"</td>
+                                <td>56"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-8 bg-gray-50 p-6 rounded-lg">
+                    <h4 class="font-medium mb-3">How to Measure</h4>
+                    <p class="text-sm text-gray-600">For accurate measurements, use a soft measuring tape. Bust: Around the fullest part. Waist: Around the natural waistline. Hips: Around the fullest part of hips.</p>
+                </div>
+            </div>
+            
+            <!-- Reviews Tab -->
+            <div class="tab-content" id="reviews-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Review Stats -->
+                    <div>
+                        <div class="text-center mb-8">
+                            <div class="text-5xl font-bold mb-2">4.7</div>
+                            <div class="flex justify-center text-yellow-400 mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="text-gray-600">Based on 124 reviews</p>
+                        </div>
+                        
+                        <!-- Rating Breakdown -->
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <span class="w-12">5★</span>
+                                <div class="flex-1 h-2 bg-gray-200 rounded mx-3">
+                                    <div class="h-full bg-yellow-400 rounded" style="width: 70%"></div>
+                                </div>
+                                <span class="w-12">87</span>
+                            </div>
+                            <!-- Add 4★ to 1★ breakdowns -->
+                        </div>
+                        
+                        <!-- Write Review Button -->
+                        <button class="w-full mt-8 py-3 border border-black hover:bg-black hover:text-white transition-colors">
+                            Write a Review
+                        </button>
+                    </div>
+                    
+                    <!-- Reviews List -->
+                    <div class="lg:col-span-2">
+                        <div class="space-y-6">
+                            <!-- Review 1 -->
+                            <div class="border-b pb-6">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div>
+                                        <h4 class="font-medium">Sarah Khan</h4>
+                                        <div class="flex items-center text-sm text-gray-600">
+                                            <div class="flex text-yellow-400 mr-2">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <span>2 weeks ago</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Verified Purchase</span>
+                                </div>
+                                <p class="text-gray-700 mb-3">Absolutely stunning! The embroidery is even more beautiful in person. Perfect for my sister's wedding.</p>
+                                <div class="flex space-x-2">
+                                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                         alt="Review Photo" 
+                                         class="w-16 h-16 object-cover rounded">
+                                </div>
+                            </div>
+                            
+                            <!-- More reviews would go here -->
+                        </div>
+                        
+                        <!-- Load More -->
+                        <div class="text-center mt-8">
+                            <button class="px-6 py-3 border hover:bg-gray-50">Load More Reviews</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Shipping Tab -->
+            <div class="tab-content" id="shipping-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-medium mb-4">Shipping Information</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-shipping-fast text-gray-500 mr-3 mt-1"></i>
+                                <span>Free shipping on orders above PKR 5,000</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-clock text-gray-500 mr-3 mt-1"></i>
+                                <span>Standard delivery: 3-7 business days</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-gray-500 mr-3 mt-1"></i>
+                                <span>Express delivery available (24-48 hours)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-globe text-gray-500 mr-3 mt-1"></i>
+                                <span>International shipping to 50+ countries</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-medium mb-4">Return Policy</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-undo text-gray-500 mr-3 mt-1"></i>
+                                <span>14-day return policy from delivery date</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-tag text-gray-500 mr-3 mt-1"></i>
+                                <span>Items must be unworn with original tags</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exchange-alt text-gray-500 mr-3 mt-1"></i>
+                                <span>Free exchanges for size/color</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-ban text-gray-500 mr-3 mt-1"></i>
+                                <span>No returns on customized/bridal items</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Related Products -->
+    <div class="mb-16">
+        <h2 class="text-3xl font-serif mb-8 text-center">You May Also Like</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Related Product Cards (4 items) -->
+        </div>
+    </div>
+    
+    <!-- Recently Viewed -->
+    <div>
+        <h2 class="text-3xl font-serif mb-8 text-center">Recently Viewed</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Recently Viewed Products (4 items) -->
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <!-- Same Footer -->
+</footer>
+
+<!-- Video Modal -->
+<div id="video-modal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center">
+    <div class="relative w-full max-w-4xl mx-4">
+        <button class="absolute -top-12 right-0 text-white text-3xl hover:text-gray-300" onclick="closeVideoModal()">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="aspect-video bg-black">
+            <video controls class="w-full h-full" id="product-video">
+                <source src="https://player.vimeo.com/external/371433846.sd.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+    // Initialize Swiper
+    const mainSwiper = new Swiper('.main-image', {
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        thumbs: {
+            swiper: {
+                el: '.thumbnail-images',
+                slidesPerView: 4,
+                spaceBetween: 10,
+            }
+        }
+    });
+    
+    const thumbSwiper = new Swiper('.thumbnail-images', {
+        slidesPerView: 4,
+        spaceBetween: 10,
+        freeMode: true,
+        watchSlidesProgress: true,
+    });
+    
+    // Connect both swipers
+    mainSwiper.controller.control = thumbSwiper;
+    thumbSwiper.controller.control = mainSwiper;
+    
+    // Quantity Selector
+    document.getElementById('increase-qty').addEventListener('click', function() {
+        const qtyInput = document.getElementById('quantity');
+        let value = parseInt(qtyInput.value);
+        if (value < 10) {
+            qtyInput.value = value + 1;
+        }
+    });
+    
+    document.getElementById('decrease-qty').addEventListener('click', function() {
+        const qtyInput = document.getElementById('quantity');
+        let value = parseInt(qtyInput.value);
+        if (value > 1) {
+            qtyInput.value = value - 1;
+        }
+    });
+    
+    // Tab Switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-btn').forEach(t => {
+                t.classList.remove('active', 'border-black');
+                t.classList.add('border-transparent');
+            });
+            
+            // Add active class to clicked tab
+            this.classList.add('active', 'border-black');
+            this.classList.remove('border-transparent');
+            
+            // Show corresponding content
+            const tabId = this.dataset.tab;
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabId}-content`).classList.add('active');
+        });
+    });
+    
+    // Size Selection
+    document.querySelectorAll('.size-option').forEach(option => {
+        option.addEventListener('click', function() {
+            document.querySelectorAll('.size-option span').forEach(span => {
+                span.classList.remove('bg-black', 'text-white', 'border-black');
+                span.classList.add('bg-white', 'text-black', 'border-gray-300');
+            });
+            this.querySelector('span').classList.add('bg-black', 'text-white', 'border-black');
+            this.querySelector('span').classList.remove('bg-white', 'text-black', 'border-gray-300');
+        });
+    });
+    
+    // Color Selection
+    document.querySelectorAll('.color-option').forEach(option => {
+        option.addEventListener('click', function() {
+            document.querySelectorAll('.color-option span').forEach(span => {
+                span.classList.remove('border-2', 'border-gray-800');
+                span.classList.add('border', 'border-gray-300');
+            });
+            this.querySelector('span').classList.add('border-2', 'border-gray-800');
+            this.querySelector('span').classList.remove('border', 'border-gray-300');
+        });
+    });
+    
+    // Add to Cart
+    document.getElementById('add-to-cart').addEventListener('click', function() {
+        const size = document.querySelector('input[name="size"]:checked')?.value;
+        const color = document.querySelector('input[name="color"]:checked')?.value;
+        const quantity = document.getElementById('quantity').value;
+        
+        // Add to cart logic
+        alert(`Added to cart: ${quantity}x ${color} size ${size}`);
+        
+        // Add animation
+        this.innerHTML = '<i class="fas fa-check mr-2"></i> Added to Cart';
+        this.classList.add('bg-green-600');
+        setTimeout(() => {
+            this.innerHTML = '<i class="fas fa-shopping-bag mr-2"></i> Add to Cart';
+            this.classList.remove('bg-green-600');
+        }, 2000);
+    });
+    
+    // Buy Now
+    document.getElementById('buy-now').addEventListener('click', function() {
+        // Redirect to checkout
+        window.location.href = 'checkout.html';
+    });
+    
+    // Video Modal
+    function openVideoModal() {
+        document.getElementById('video-modal').classList.remove('hidden');
+        document.getElementById('video-modal').classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    }
+    
+    function closeVideoModal() {
+        document.getElementById('video-modal').classList.add('hidden');
+        document.getElementById('video-modal').classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        document.getElementById('product-video').pause();
+    }
+    
+    // Close modal on outside click
+    document.getElementById('video-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeVideoModal();
+        }
+    });
+</script>
+</body>
+</html>

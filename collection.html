@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - Nureh Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .collection-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .collection-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .filter-btn.active {
+            background: black;
+            color: white;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-900">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white border-b">
+    <!-- Same as homepage -->
+</header>
+
+<!-- Collections Hero -->
+<section class="relative h-[60vh] overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+             alt="Collections Hero" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+    </div>
+    
+    <div class="relative h-full flex items-end">
+        <div class="container mx-auto px-6 pb-16">
+            <h1 class="text-5xl md:text-7xl font-serif text-white mb-6">Collections</h1>
+            <p class="text-xl text-white/80 max-w-2xl">
+                Discover our curated collections, each telling a unique story through exquisite craftsmanship and design.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Collections Grid -->
+<section class="py-24">
+    <div class="container mx-auto px-6">
+        
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-4 mb-16">
+            <button class="filter-btn px-6 py-3 border rounded-full hover:bg-gray-50 active" data-filter="all">
+                All Collections
+            </button>
+            <button class="filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-filter="seasonal">
+                Seasonal
+            </button>
+            <button class="filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-filter="bridal">
+                Bridal
+            </button>
+            <button class="filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-filter="festive">
+                Festive
+            </button>
+            <button class="filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-filter="luxury">
+                Luxury Edition
+            </button>
+            <button class="filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-filter="archive">
+                Archive
+            </button>
+        </div>
+        
+        <!-- Collections Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="collections-grid">
+            
+            <!-- Collection 1 -->
+            <a href="collection-summer.html" class="collection-card group" data-category="seasonal">
+                <div class="relative overflow-hidden rounded-2xl mb-6 h-96">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Summer Bliss Collection" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <button class="w-full bg-white text-black py-3 rounded-lg font-medium hover:bg-gray-100">
+                                Explore Collection
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Badge -->
+                    <div class="absolute top-6 left-6">
+                        <span class="bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium">
+                            New Arrival
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="px-2">
+                    <h3 class="text-2xl font-serif mb-2">Summer Bliss 2024</h3>
+                    <p class="text-gray-600 mb-4">Light fabrics, vibrant colors, and breezy designs for the sunny days ahead.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">12 Products</span>
+                        <span class="text-sm font-medium">Starting from PKR 8,500</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Collection 2 -->
+            <a href="collection-bridal.html" class="collection-card group" data-category="bridal">
+                <div class="relative overflow-hidden rounded-2xl mb-6 h-96">
+                    <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Royal Bridal Collection" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <button class="w-full bg-white text-black py-3 rounded-lg font-medium hover:bg-gray-100">
+                                Explore Collection
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-6 left-6">
+                        <span class="bg-purple-600 text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Luxury
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="px-2">
+                    <h3 class="text-2xl font-serif mb-2">Royal Bridal 2024</h3>
+                    <p class="text-gray-600 mb-4">Exquisite bridal wear with intricate embroidery and premium fabrics.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">8 Collections</span>
+                        <span class="text-sm font-medium">Starting from PKR 50,000</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Collection 3 -->
+            <a href="collection-festive.html" class="collection-card group" data-category="festive">
+                <div class="relative overflow-hidden rounded-2xl mb-6 h-96">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Eid Festival Collection" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <button class="w-full bg-white text-black py-3 rounded-lg font-medium hover:bg-gray-100">
+                                Explore Collection
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-6 right-6">
+                        <span class="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Limited Edition
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="px-2">
+                    <h3 class="text-2xl font-serif mb-2">Eid Festival 2024</h3>
+                    <p class="text-gray-600 mb-4">Celebrate in style with our exclusive festive collection.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">24 Products</span>
+                        <span class="text-sm font-medium">Starting from PKR 12,000</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Collection 4 -->
+            <a href="collection-winter.html" class="collection-card group" data-category="seasonal">
+                <div class="relative overflow-hidden rounded-2xl mb-6 h-96">
+                    <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Winter Glam Collection" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <button class="w-full bg-white text-black py-3 rounded-lg font-medium hover:bg-gray-100">
+                                Explore Collection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="px-2">
+                    <h3 class="text-2xl font-serif mb-2">Winter Glam 2023</h3>
+                    <p class="text-gray-600 mb-4">Luxurious winter wear with rich fabrics and warm colors.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">18 Products</span>
+                        <span class="text-sm font-medium">Starting from PKR 15,000</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Collection 5 -->
+            <a href="collection-luxury.html" class="collection-card group" data-category="luxury">
+                <div class="relative overflow-hidden rounded-2xl mb-6 h-96">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Haute Couture Collection" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <button class="w-full bg-white text-black py-3 rounded-lg font-medium hover:bg-gray-100">
+                                Explore Collection
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-6 left-6">
+                        <span class="bg-gold-500 text-black px-4 py-2 rounded-full text-sm font-medium">
+                            Exclusive
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="px-2">
+                    <h3 class="text-2xl font-serif mb-2">Haute Couture</h3>
+                    <p class="text-gray-600 mb-4">Bespoke luxury pieces crafted with unparalleled attention to detail.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">6 Masterpieces</span>
+                        <span class="text-sm font-medium">Starting from PKR 150,000</span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Collection 6 -->
+            <a href="collection-archive.html" class="collection-card group" data-category="archive">
+                <div class="relative overflow-hidden rounded-2xl mb-6 h-96">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Heritage Collection" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <button class="w-full bg-white text-black py-3 rounded-lg font-medium hover:bg-gray-100">
+                                Explore Collection
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute top-6 right-6">
+                        <span class="bg-gray-800 text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Archive
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="px-2">
+                    <h3 class="text-2xl font-serif mb-2">Heritage Collection</h3>
+                    <p class="text-gray-600 mb-4">Timeless classics from our archive, reimagined for today.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">15 Vintage Pieces</span>
+                        <span class="text-sm font-medium">Starting from PKR 25,000</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- View All Button -->
+        <div class="text-center mt-16">
+            <button class="px-10 py-4 border-2 border-black text-black font-medium hover:bg-black hover:text-white transition-all duration-300">
+                View All Collections
+                <i class="fas fa-arrow-right ml-3"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Collection Detail -->
+<section class="py-24 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-serif mb-6">Featured: Summer Bliss 2024</h2>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                Our latest collection celebrates the joy of summer with lightweight fabrics, vibrant prints, and comfortable silhouettes perfect for warm days and cool evenings.
+            </p>
+        </div>
+        
+        <!-- Collection Features -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-sun text-3xl text-yellow-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Summer Ready</h4>
+                <p class="text-gray-600">Lightweight fabrics that keep you cool and comfortable</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-palette text-3xl text-blue-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Vibrant Colors</h4>
+                <p class="text-gray-600">Inspired by summer blooms and sunny skies</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-leaf text-3xl text-green-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Eco-Friendly</h4>
+                <p class="text-gray-600">Sustainable fabrics and responsible production</p>
+            </div>
+        </div>
+        
+        <!-- Collection Products Preview -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- 4 product previews -->
+            <div class="group">
+                <div class="relative overflow-hidden h-64 mb-4">
+                    <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Summer Dress" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <p class="font-medium">Floral Print Dress</p>
+                <p class="text-gray-600 text-sm">PKR 12,500</p>
+            </div>
+            <!-- Add 3 more -->
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <!-- Same as homepage -->
+</footer>
+
+<script>
+    // Collection Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active', 'bg-black', 'text-white');
+            });
+            this.classList.add('active', 'bg-black', 'text-white');
+            
+            // Filter collections
+            const filter = this.dataset.filter;
+            const collections = document.querySelectorAll('.collection-card');
+            
+            collections.forEach(collection => {
+                if (filter === 'all' || collection.dataset.category === filter) {
+                    collection.style.display = 'block';
+                    setTimeout(() => {
+                        collection.style.opacity = '1';
+                        collection.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    collection.style.opacity = '0';
+                    collection.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        collection.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

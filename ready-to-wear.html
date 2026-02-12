@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ready to Wear - Nureh Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .ready-filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .size-guide {
+            transition: all 0.3s ease;
+        }
+        
+        .size-guide:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-900">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white border-b">
+    <!-- Same as homepage -->
+</header>
+
+<!-- Ready to Wear Hero -->
+<section class="relative h-[50vh] overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+             alt="Ready to Wear Hero" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+    </div>
+    
+    <div class="relative h-full flex items-center">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl md:text-7xl font-serif text-white mb-6">Ready to Wear</h1>
+                <p class="text-xl text-white/80 mb-8">
+                    Perfectly tailored outfits for immediate occasions. No waiting, no alterations needed.
+                </p>
+                <a href="#shop" class="inline-block bg-white text-black px-8 py-4 font-medium hover:bg-gray-100">
+                    Shop Collection
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Stats -->
+<section class="py-12 bg-black text-white">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-3xl font-bold mb-2">500+</div>
+                <div class="text-sm text-gray-300">Designs Available</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold mb-2">24-48</div>
+                <div class="text-sm text-gray-300">Hours Delivery</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold mb-2">Perfect</div>
+                <div class="text-sm text-gray-300">Fit Guarantee</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold mb-2">Free</div>
+                <div class="text-sm text-gray-300">Alterations*</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ready to Wear Categories -->
+<section class="py-16" id="shop">
+    <div class="container mx-auto px-6">
+        
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-3 mb-12">
+            <button class="ready-filter-btn px-6 py-3 border rounded-full hover:bg-gray-50 active" data-category="all">
+                All Ready to Wear
+            </button>
+            <button class="ready-filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-category="occasion">
+                Occasion Wear
+            </button>
+            <button class="ready-filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-category="formal">
+                Formal Wear
+            </button>
+            <button class="ready-filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-category="casual">
+                Casual Wear
+            </button>
+            <button class="ready-filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-category="party">
+                Party Wear
+            </button>
+            <button class="ready-filter-btn px-6 py-3 border rounded-full hover:bg-gray-50" data-category="evening">
+                Evening Gowns
+            </button>
+        </div>
+        
+        <!-- Size Guide Banner -->
+        <div class="mb-12 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-serif mb-2">Unsure About Your Size?</h3>
+                    <p class="text-gray-600">Use our size guide or book a virtual fitting session</p>
+                </div>
+                <div class="flex gap-4">
+                    <button class="size-guide px-6 py-3 bg-white border rounded-lg hover:shadow-lg">
+                        <i class="fas fa-ruler mr-2"></i> Size Guide
+                    </button>
+                    <button class="size-guide px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800">
+                        <i class="fas fa-video mr-2"></i> Virtual Fitting
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="ready-products">
+            
+            <!-- Product 1 - Occasion Wear -->
+            <div class="group" data-category="occasion">
+                <div class="relative overflow-hidden mb-4 h-80">
+                    <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Designer Gown" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded text-sm font-medium">
+                            Ready to Ship
+                        </span>
+                    </div>
+                    
+                    <div class="absolute top-4 right-4">
+                        <button class="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="absolute bottom-4 left-0 right-0 px-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <button class="w-full bg-black text-white py-3 hover:bg-gray-800">
+                            Quick Add
+                        </button>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-medium mb-1">Designer Evening Gown</h3>
+                    <p class="text-gray-600 text-sm mb-2">Sequined | Floor Length | Sizes S-XL</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">PKR 35,000</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">In Stock</span>
+                        <span class="text-xs text-gray-500 ml-2">Delivery: 24-48 hours</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 2 - Formal Wear -->
+            <div class="group" data-category="formal">
+                <div class="relative overflow-hidden mb-4 h-80">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Formal Suit" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-red-500 text-white px-3 py-1 rounded text-sm font-medium">
+                            Best Seller
+                        </span>
+                    </div>
+                    
+                    <div class="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="flex space-x-2">
+                            <span class="w-6 h-6 rounded-full bg-red-500 border-2 border-white"></span>
+                            <span class="w-6 h-6 rounded-full bg-blue-500 border-2 border-white"></span>
+                            <span class="w-6 h-6 rounded-full bg-green-500 border-2 border-white"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-medium mb-1">Embroidered Formal Suit</h3>
+                    <p class="text-gray-600 text-sm mb-2">Pure Silk | 3-Piece | Available in 5 Colors</p>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="font-medium">PKR 28,500</span>
+                            <span class="text-gray-400 line-through text-sm ml-2">PKR 35,000</span>
+                        </div>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Limited Stock</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 3 - Casual Wear -->
+            <div class="group" data-category="casual">
+                <div class="relative overflow-hidden mb-4 h-80">
+                    <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Casual Dress" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute top-4 right-4">
+                        <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded text-sm font-medium">
+                            New
+                        </span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-medium mb-1">Casual Summer Dress</h3>
+                    <p class="text-gray-600 text-sm mb-2">Cotton Linen | Midi Length | Breathable Fabric</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">PKR 9,500</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Eco-Friendly</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product 4 - Party Wear -->
+            <div class="group" data-category="party">
+                <div class="relative overflow-hidden mb-4 h-80">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Party Wear" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-purple-600 text-white px-3 py-1 rounded text-sm font-medium">
+                            Exclusive
+                        </span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-medium mb-1">Designer Party Wear</h3>
+                    <p class="text-gray-600 text-sm mb-2">Heavy Embroidery | Crop Top & Skirt</p>
+                    <div class="flex items-center justify-between">
+                        <span class="font-medium">PKR 42,000</span>
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Only 3 Left</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add more products as needed -->
+        </div>
+        
+        <!-- Load More -->
+        <div class="text-center mt-12">
+            <button class="px-10 py-4 border-2 border-black hover:bg-black hover:text-white transition-all duration-300">
+                Load More Products
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Size Guide Modal -->
+<div id="size-guide-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="sticky top-0 bg-white border-b p-6 flex justify-between items-center">
+            <h3 class="text-2xl font-serif">Size Guide</h3>
+            <button onclick="closeSizeGuide()" class="text-2xl hover:text-gray-600">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="p-6">
+            <!-- Size guide content -->
+            <div class="mb-8">
+                <h4 class="text-xl font-medium mb-4">How to Measure</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-ruler-vertical"></i>
+                        </div>
+                        <p class="font-medium">Bust</p>
+                        <p class="text-sm text-gray-600">Around fullest part</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-ruler-horizontal"></i>
+                        </div>
+                        <p class="font-medium">Waist</p>
+                        <p class="text-sm text-gray-600">Natural waistline</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-arrows-alt-h"></i>
+                        </div>
+                        <p class="font-medium">Hips</p>
+                        <p class="text-sm text-gray-600">Around fullest part</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Size Chart -->
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="border p-3">Size</th>
+                            <th class="border p-3">Bust (inches)</th>
+                            <th class="border p-3">Waist (inches)</th>
+                            <th class="border p-3">Hips (inches)</th>
+                            <th class="border p-3">UK Size</th>
+                            <th class="border p-3">US Size</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border p-3 font-medium">XS</td>
+                            <td class="border p-3">32</td>
+                            <td class="border p-3">26</td>
+                            <td class="border p-3">36</td>
+                            <td class="border p-3">6</td>
+                            <td class="border p-3">2</td>
+                        </tr>
+                        <!-- Add more rows -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Virtual Fitting Modal -->
+<div id="fitting-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full">
+        <div class="p-8">
+            <h3 class="text-2xl font-serif mb-6">Book Virtual Fitting Session</h3>
+            <form id="fitting-form">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block mb-2">Preferred Date & Time</label>
+                        <input type="datetime-local" class="w-full border rounded-lg px-4 py-3">
+                    </div>
+                    <div>
+                        <label class="block mb-2">Your Measurements (Optional)</label>
+                        <textarea class="w-full border rounded-lg px-4 py-3" rows="3" placeholder="Bust: ___, Waist: ___, Hips: ___"></textarea>
+                    </div>
+                    <div>
+                        <label class="block mb-2">Special Requests</label>
+                        <textarea class="w-full border rounded-lg px-4 py-3" rows="3" placeholder="Any specific styles or occasions?"></textarea>
+                    </div>
+                </div>
+                
+                <div class="flex justify-end space-x-4 mt-8">
+                    <button type="button" onclick="closeFittingModal()" class="px-6 py-3 border rounded-lg">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-black text-white rounded-lg">
+                        Book Session
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <!-- Same as homepage -->
+</footer>
+
+<script>
+    // Ready to Wear Filter
+    document.querySelectorAll('.ready-filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Update active button
+            document.querySelectorAll('.ready-filter-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            this.classList.add('active');
+            
+            // Filter products
+            const category = this.dataset.category;
+            const products = document.querySelectorAll('#ready-products > div');
+            
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                    setTimeout(() => {
+                        product.style.opacity = '1';
+                    }, 10);
+                } else {
+                    product.style.opacity = '0';
+                    setTimeout(() => {
+                        product.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    });
+    
+    // Size Guide Modal
+    function openSizeGuide() {
+        document.getElementById('size-guide-modal').classList.remove('hidden');
+        document.getElementById('size-guide-modal').classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    }
+    
+    function closeSizeGuide() {
+        document.getElementById('size-guide-modal').classList.add('hidden');
+        document.getElementById('size-guide-modal').classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+    }
+    
+    // Virtual Fitting Modal
+    function openFittingModal() {
+        document.getElementById('fitting-modal').classList.remove('hidden');
+        document.getElementById('fitting-modal').classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    }
+    
+    function closeFittingModal() {
+        document.getElementById('fitting-modal').classList.add('hidden');
+        document.getElementById('fitting-modal').classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+    }
+    
+    // Attach event listeners
+    document.querySelector('.size-guide').addEventListener('click', openSizeGuide);
+    document.querySelectorAll('.size-guide')[1].addEventListener('click', openFittingModal);
+    
+    // Close modals on outside click
+    document.getElementById('size-guide-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeSizeGuide();
+    });
+    
+    document.getElementById('fitting-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeFittingModal();
+    });
+</script>
+</body>
+</html>

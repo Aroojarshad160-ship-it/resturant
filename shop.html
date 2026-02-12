@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Nureh Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .price-slider {
+        
+            height: 4px;
+            background: #ddd;
+            border-radius: 5px;
+        }
+        
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #000;
+            cursor: pointer;
+        }
+        
+        .filter-checkbox:checked + .filter-label {
+            background: black;
+            color: white;
+        }
+        
+        .product-grid {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-900">
+
+<!-- Header (Same as Homepage) -->
+<header class="sticky top-0 z-40 bg-white border-b">
+    <!-- Copy Header from homepage -->
+</header>
+
+<!-- Shop Page Content -->
+<div class="container mx-auto px-4 py-8">
+    
+    <!-- Breadcrumb -->
+    <nav class="mb-8">
+        <ol class="flex items-center space-x-2 text-sm">
+            <li><a href="index.html" class="text-gray-500 hover:text-black">Home</a></li>
+            <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+            <li class="text-black font-medium">Shop All Products</li>
+        </ol>
+    </nav>
+    
+    <!-- Page Header -->
+    <div class="mb-12">
+        <h1 class="text-4xl md:text-5xl font-serif mb-4">Shop Collection</h1>
+        <p class="text-gray-600">Discover our exclusive range of luxury fashion pieces</p>
+    </div>
+    
+    <div class="flex flex-col lg:flex-row gap-8">
+        
+        <!-- Sidebar Filters -->
+        <div class="lg:w-1/4">
+            <!-- Mobile Filter Toggle -->
+            <div class="lg:hidden mb-6">
+                <button id="filter-toggle" class="w-full flex items-center justify-between p-4 border rounded-lg">
+                    <span class="font-medium">Filters & Sorting</span>
+                    <i class="fas fa-sliders-h"></i>
+                </button>
+            </div>
+            
+            <!-- Filters Sidebar -->
+            <div id="filter-sidebar" class="hidden lg:block space-y-8">
+                
+                <!-- Categories -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4 pb-2 border-b">Categories</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3" checked>
+                            <span>All Products</span>
+                            <span class="ml-auto text-gray-500">(248)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3">
+                            <span>Unstitched</span>
+                            <span class="ml-auto text-gray-500">(86)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3">
+                            <span>Ready to Wear</span>
+                            <span class="ml-auto text-gray-500">(72)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3">
+                            <span>Bridal</span>
+                            <span class="ml-auto text-gray-500">(45)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3">
+                            <span>Festive</span>
+                            <span class="ml-auto text-gray-500">(35)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3">
+                            <span>Accessories</span>
+                            <span class="ml-auto text-gray-500">(10)</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Price Range -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4 pb-2 border-b">Price Range</h3>
+                    <div class="space-y-4">
+                        <div class="px-2">
+                            <input type="range" min="1000" max="200000" value="50000" class="w-full price-slider" id="price-slider">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span id="min-price" class="text-sm">PKR 1,000</span>
+                            <span id="max-price" class="text-sm">PKR 200,000</span>
+                        </div>
+                        <div class="text-center">
+                            <span id="current-price" class="font-medium">Up to PKR 50,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Size -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4 pb-2 border-b">Size</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" class="hidden" id="size-s">
+                            <span class="filter-label px-4 py-2 border rounded cursor-pointer text-sm">S</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" class="hidden" id="size-m" checked>
+                            <span class="filter-label px-4 py-2 border rounded cursor-pointer text-sm bg-black text-white">M</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" class="hidden" id="size-l">
+                            <span class="filter-label px-4 py-2 border rounded cursor-pointer text-sm">L</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" class="hidden" id="size-xl">
+                            <span class="filter-label px-4 py-2 border rounded cursor-pointer text-sm">XL</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" class="hidden" id="size-xxl">
+                            <span class="filter-label px-4 py-2 border rounded cursor-pointer text-sm">XXL</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Color -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4 pb-2 border-b">Color</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <label class="color-checkbox">
+                            <input type="checkbox" class="hidden">
+                            <span class="w-8 h-8 rounded-full bg-red-500 block cursor-pointer border border-gray-300 hover:scale-110 transition-transform"></span>
+                        </label>
+                        <label class="color-checkbox">
+                            <input type="checkbox" class="hidden" checked>
+                            <span class="w-8 h-8 rounded-full bg-black block cursor-pointer border-2 border-gray-800 hover:scale-110 transition-transform"></span>
+                        </label>
+                        <label class="color-checkbox">
+                            <input type="checkbox" class="hidden">
+                            <span class="w-8 h-8 rounded-full bg-white block cursor-pointer border border-gray-300 hover:scale-110 transition-transform"></span>
+                        </label>
+                        <label class="color-checkbox">
+                            <input type="checkbox" class="hidden">
+                            <span class="w-8 h-8 rounded-full bg-blue-500 block cursor-pointer border border-gray-300 hover:scale-110 transition-transform"></span>
+                        </label>
+                        <label class="color-checkbox">
+                            <input type="checkbox" class="hidden">
+                            <span class="w-8 h-8 rounded-full bg-green-500 block cursor-pointer border border-gray-300 hover:scale-110 transition-transform"></span>
+                        </label>
+                        <label class="color-checkbox">
+                            <input type="checkbox" class="hidden">
+                            <span class="w-8 h-8 rounded-full bg-purple-500 block cursor-pointer border border-gray-300 hover:scale-110 transition-transform"></span>
+                        </label>
+                        <label class="color-checkbox">
+                            <input type="checkbox" class="hidden">
+                            <span class="w-8 h-8 rounded-full bg-pink-500 block cursor-pointer border border-gray-300 hover:scale-110 transition-transform"></span>
+                        </label>
+                        <label class="color-checkbox">
+                            <input type="checkbox" class="hidden">
+                            <span class="w-8 h-8 rounded-full bg-yellow-500 block cursor-pointer border border-gray-300 hover:scale-110 transition-transform"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Fabric -->
+                <div>
+                    <h3 class="font-semibold text-lg mb-4 pb-2 border-b">Fabric</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3">
+                            <span>Silk</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3" checked>
+                            <span>Lawn</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3">
+                            <span>Chiffon</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3">
+                            <span>Cotton</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-3">
+                            <span>Linen</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Clear Filters -->
+                <button class="w-full py-3 border border-black text-black hover:bg-black hover:text-white transition-all duration-300">
+                    Clear All Filters
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="lg:w-3/4">
+            
+            <!-- Toolbar -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 p-4 bg-gray-50 rounded-lg">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-gray-600">Showing 1-24 of 248 products</span>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- View Toggle -->
+                    <div class="flex border rounded overflow-hidden">
+                        <button class="p-2 border-r bg-gray-100">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="p-2">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Sort By -->
+                    <div class="relative">
+                        <select class="appearance-none border rounded px-4 py-2 pr-8 bg-white">
+                            <option>Sort by: Featured</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Newest Arrivals</option>
+                            <option>Best Selling</option>
+                            <option>Customer Reviews</option>
+                        </select>
+                        <i class="fas fa-chevron-down absolute right-3 top-3 text-gray-500 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="product-grid">
+                
+                <!-- Product Card 1 -->
+                <div class="group">
+                    <div class="relative overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="Product" 
+                             class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-700">
+                        
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-black text-white text-xs px-3 py-1">Bestseller</span>
+                        </div>
+                        
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-gray-100">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="absolute bottom-4 left-0 right-0 px-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <button class="w-full bg-black text-white py-3 hover:bg-gray-800 transition-colors">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-medium mb-1">Embroidered Silk Suit</h3>
+                        <p class="text-gray-600 text-sm mb-2">3 Piece | Premium Collection</p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-medium">PKR 25,000</span>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Repeat 11 more product cards (Total 12 per page) -->
+                <!-- Product Card 2-12 would go here -->
+                
+            </div>
+            
+            <!-- Pagination -->
+            <div class="mt-12 flex justify-center">
+                <nav class="flex items-center space-x-2">
+                    <button class="w-10 h-10 flex items-center justify-center border rounded hover:bg-gray-100">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="w-10 h-10 flex items-center justify-center border rounded bg-black text-white">1</button>
+                    <button class="w-10 h-10 flex items-center justify-center border rounded hover:bg-gray-100">2</button>
+                    <button class="w-10 h-10 flex items-center justify-center border rounded hover:bg-gray-100">3</button>
+                    <button class="w-10 h-10 flex items-center justify-center border rounded hover:bg-gray-100">4</button>
+                    <button class="w-10 h-10 flex items-center justify-center border rounded hover:bg-gray-100">5</button>
+                    <span class="px-2">...</span>
+                    <button class="w-10 h-10 flex items-center justify-center border rounded hover:bg-gray-100">12</button>
+                    <button class="w-10 h-10 flex items-center justify-center border rounded hover:bg-gray-100">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </nav>
+            </div>
+            
+            <!-- Empty State -->
+            <div id="no-products" class="hidden text-center py-16">
+                <i class="fas fa-search text-5xl text-gray-300 mb-4"></i>
+                <h3 class="text-xl font-medium mb-2">No Products Found</h3>
+                <p class="text-gray-600 mb-6">Try adjusting your filters or search terms</p>
+                <button class="px-6 py-3 border border-black hover:bg-black hover:text-white transition-colors">
+                    Clear All Filters
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer (Same as Homepage) -->
+<footer>
+    <!-- Copy Footer from homepage -->
+</footer>
+
+<script>
+    // Filter Toggle for Mobile
+    document.getElementById('filter-toggle').addEventListener('click', function() {
+        const sidebar = document.getElementById('filter-sidebar');
+        sidebar.classList.toggle('hidden');
+    });
+    
+    // Price Slider
+    const priceSlider = document.getElementById('price-slider');
+    const currentPrice = document.getElementById('current-price');
+    
+    priceSlider.addEventListener('input', function() {
+        const value = parseInt(this.value);
+        currentPrice.textContent = `Up to PKR ${value.toLocaleString()}`;
+    });
+    
+    // Filter Checkboxes
+    document.querySelectorAll('.filter-checkbox input').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const label = this.nextElementSibling;
+            if (this.checked) {
+                label.classList.add('bg-black', 'text-white');
+            } else {
+                label.classList.remove('bg-black', 'text-white');
+            }
+        });
+    });
+    
+    // Color Checkboxes
+    document.querySelectorAll('.color-checkbox input').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const colorBox = this.nextElementSibling;
+            if (this.checked) {
+                colorBox.classList.add('border-2', 'border-gray-800');
+            } else {
+                colorBox.classList.remove('border-2', 'border-gray-800');
+            }
+        });
+    });
+</script>
+</body>
+</html>

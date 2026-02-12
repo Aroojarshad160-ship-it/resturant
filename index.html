@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nureh - Luxury Fashion</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'text-reveal': 'textReveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards',
+                        'image-zoom': 'imageZoom 20s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        textReveal: {
+                            '0%': { transform: 'translateY(100%)' },
+                            '100%': { transform: 'translateY(0)' }
+                        },
+                        imageZoom: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body class="font-sans bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- ========== TOP ANNOUNCEMENT BAR ========== -->
+    <div class="bg-black text-white py-2 px-4 text-center text-sm font-light top-0 z-50 transition-all duration-300 transform translate-y-0"
+        id="announcement-bar">
+        <div class="container mx-auto">
+            <p class="animate-pulse"><marquee behavior="" direction="left to right"> FREE SHIPPING ON ORDERS OVER PKR 5,000 | NEW COLLECTION LAUNCHED </marquee></p>
+        </div>
+    </div>
+    <!-- 2nd-header -->
+    <div class="bg-orange-100 text-black py-2 px-4 text-center text-sm font-light top-0 z-50 transition-all duration-300 transform translate-y-0"
+        id="announcement-bar">
+        <div class="container mx-auto">
+            <p class="animate-pulse">Restock Alert: Your Favourite Are Back</p>
+        </div>
+    </div>
+
+    <!-- ========== MAIN HEADER ========== -->
+    <header class="sticky top-8 z-40 bg-white/90 backdrop-blur-sm transition-all duration-300" id="main-header">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+
+                <!-- Left Navigation -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="shop.html"
+                        class="text-gray-700 hover:text-black font-medium text-sm  tracking-wider transition duration-200">
+                        Shop
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-black group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="collection.html"
+                        class="text-gray-700 hover:text-black font-medium text-sm uppercase tracking-wider transition duration-300">
+                        Collections
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-black group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="new-arrivals.html"
+                        class="text-gray-700 hover:text-black font-medium text-sm uppercase tracking-wider transition duration-300">
+                        New Arrivals
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-black group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                </nav>
+
+                <!-- Logo - Centered -->
+                <div class="flex-1 flex justify-center">
+                    <img src="/images/nrh.png" alt="" class="w-15 h-10">
+                </div>
+
+                <!-- Right Navigation -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="unstitched.html"
+                        class="text-gray-700 hover:text-black font-medium text-sm uppercase tracking-wider transition duration-300">
+                        Unstitched
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-black group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="ready-to-wear.html"
+                        class="text-gray-700 hover:text-black font-medium text-sm uppercase tracking-wider transition duration-300">
+                        Ready to Wear
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-black group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="lookbook.html"
+                        class="text-gray-700 hover:text-black font-medium text-sm uppercase tracking-wider transition duration-300 ">
+                        Lookbook
+                        <span
+                            class="absolute bottom-0 left-0 w-0 h-0.5 bg-black group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                </nav>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-gray-700 hover:text-black transition duration-300 relative group">
+                        <i class="fas fa-search text-lg"></i>
+                        <div
+                            class="absolute top-full right-0 mt-2 w-64 bg-white shadow-lg rounded-lg p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                            <input type="text" placeholder="Search products..."
+                                class="w-full px-3 py-2 border-b focus:outline-none">
+                        </div>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-black transition duration-300">
+                        <i class="far fa-user text-lg"></i>
+                    </a>
+                    <a href="#" class="text-gray-700 hover:text-black transition duration-300 relative group"
+                        id="cart-icon">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span
+                            class="absolute -top-2 -right-2 bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                            id="cart-count">0</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-t shadow-lg">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="shop.html"
+                        class="text-gray-700 hover:text-black py-2 border-b flex items-center justify-between">
+                        <span>Shop</span>
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </a>
+                    <a href="collections.html"
+                        class="text-gray-700 hover:text-black py-2 border-b flex items-center justify-between">
+                        <span>Collections</span>
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </a>
+                    <a href="new-arrivals.html"
+                        class="text-gray-700 hover:text-black py-2 border-b flex items-center justify-between">
+                        <span>New Arrivals</span>
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </a>
+                    <a href="unstitched.html"
+                        class="text-gray-700 hover:text-black py-2 border-b flex items-center justify-between">
+                        <span>Unstitched</span>
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </a>
+                    <a href="ready-to-wear.html"
+                        class="text-gray-700 hover:text-black py-2 border-b flex items-center justify-between">
+                        <span>Ready to Wear</span>
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </a>
+                    <a href="lookbook.html"
+                        class="text-gray-700 hover:text-black py-2 border-b flex items-center justify-between">
+                        <span>Lookbook</span>
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </a>
+                    <a href="sale.html"
+                        class="text-gray-700 hover:text-black py-2 border-b flex items-center justify-between">
+                        <span>Sale</span>
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </a>
+                    <a href="about.html"
+                        class="text-gray-700 hover:text-black py-2 border-b flex items-center justify-between">
+                        <span>About Us</span>
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </a>
+                    <a href="contact.html"
+                        class="text-gray-700 hover:text-black py-2 flex items-center justify-between">
+                        <span>Contact Us</span>
+                        <i class="fas fa-chevron-right text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- video section -->
+   
+
+
+    <!-- ========== SECTION 1: HERO SLIDER ========== -->
+     
+    <section class="relative h-screen overflow-hidden" id="hero-slider-section">
+
+        <div class="absolute inset-0 z-0">
+            <!-- Slide 1 -->
+            <div class="absolute inset-0 w-full h-full transition-all duration-1000 ease-out opacity-100"
+                data-slide="1">
+                <div class="relative w-full h-full">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                        alt="Summer Collection" class="w-full h-full object-cover object-center animate-image-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+                </div>
+                <div class="absolute inset-0 flex items-center">
+                    <div class="container mx-auto px-6">
+                        <div class="max-w-2xl" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="300">
+                            <h1
+                                class="text-6xl md:text-8xl font-serif font-light mb-6 text-white leading-tight tracking-tight">
+                                SUMMER<br>ELEGANCE
+                            </h1>
+                            <p class="text-xl md:text-2xl font-light text-white/90 mb-10 max-w-lg">
+                                Discover the perfect blend of tradition and contemporary fashion in our exclusive 2024
+                                collection
+                            </p>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="new-arrivals.html"
+                                    class="inline-block bg-white text-black px-10 py-4 font-medium tracking-wider uppercase hover:bg-gray-100 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl">
+                                    Shop Collection
+                                </a>
+                                <a href="lookbook.html"
+                                    class="inline-block border-2 border-white text-white px-10 py-4 font-medium tracking-wider uppercase hover:bg-white hover:text-black transition-all duration-500">
+                                    View Lookbook
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="absolute inset-0 w-full h-full transition-all duration-1000 ease-out opacity-0" data-slide="2">
+                <div class="relative w-full h-full">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                        alt="Bridal Collection" class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent"></div>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-end">
+                    <div class="container mx-auto px-6">
+                        <div class="max-w-xl ml-auto text-right" data-aos="fade-left" data-aos-duration="1200"
+                            data-aos-delay="300">
+                            <h2 class="text-6xl md:text-7xl font-serif font-light mb-6 text-white leading-tight">
+                                BRIDAL<br>MAGIC
+                            </h2>
+                            <p class="text-xl font-light text-white/80 mb-10">
+                                Handcrafted perfection for your special day. Every stitch tells a story.
+                            </p>
+                            <a href="collections.html"
+                                class="inline-block border-2 border-white text-white px-12 py-4 font-medium tracking-wider uppercase hover:bg-white hover:text-black transition-all duration-500 transform hover:scale-105">
+                                Explore Bridal
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="absolute inset-0 w-full h-full transition-all duration-1000 ease-out opacity-0" data-slide="3">
+                <div class="relative w-full h-full">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                        alt="Festive Collection" class="w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/40"></div>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="text-center" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="300">
+                        <h3 class="text-5xl md:text-7xl font-serif font-light mb-6 text-white">
+                            FESTIVE<br>GLAMOUR
+                        </h3>
+                        <p class="text-xl font-light text-white/80 mb-10 max-w-2xl mx-auto">
+                            Shine this season with our exclusive festive collection featuring intricate embroidery and
+                            luxurious fabrics
+                        </p>
+                        <a href="shop.html"
+                            class="inline-block bg-gold-500 text-black px-12 py-4 font-medium tracking-wider uppercase hover:bg-gold-600 transition-all duration-500">
+                            Shop Festive
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Navigation -->
+        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-20">
+            <div class="flex space-x-3">
+                <button class="slider-dot w-12 h-1 bg-white/50 hover:bg-white transition-all duration-300 active"
+                    data-slide="1"></button>
+                <button class="slider-dot w-12 h-1 bg-white/50 hover:bg-white transition-all duration-300"
+                    data-slide="2"></button>
+                <button class="slider-dot w-12 h-1 bg-white/50 hover:bg-white transition-all duration-300"
+                    data-slide="3"></button>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <div class="text-white text-center">
+                <span class="block text-sm mb-2 tracking-widest">SCROLL</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 2: FEATURED COLLECTION ========== -->
+    <section class="py-24 bg-gray-50" data-aos="fade-up">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-light mb-6 tracking-wider">
+                    FEATURED COLLECTION
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Curated pieces that define luxury and elegance. Each garment is a masterpiece of craftsmanship.
+                </p>
+            </div>
+
+            <!-- Featured Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Product 1 -->
+                <div
+                    class="group relative bg-white overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700">
+                    <div class="relative overflow-hidden h-96">
+                        <!-- Main Image -->
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Embroidered Dress"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <!-- Hover Image -->
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Embroidered Dress Back"
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+
+                        <!-- Badge -->
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="bg-black text-white text-xs px-3 py-1 uppercase tracking-widest">Bestseller</span>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500 flex items-center justify-center">
+                            <div
+                                class="transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 space-y-3">
+                                <button
+                                    class="bg-white text-black px-8 py-3 font-medium tracking-wider hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 w-48">
+                                    Quick View
+                                </button>
+                                <button
+                                    class="bg-black text-white px-8 py-3 font-medium tracking-wider hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 w-48">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-medium text-lg">Zari Embroidered Gown</h3>
+                            <span class="text-lg font-medium">PKR 25,000</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Intricate hand embroidery on premium silk</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm">4.8 (124)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div
+                    class="group relative bg-white overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Bridal Lehenga"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <img src="https://images.unsplash.com/photo-1574201635302-388dd92a4c3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Bridal Lehenga Detail"
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-red-500 text-white text-xs px-3 py-1 uppercase tracking-widest">New</span>
+                        </div>
+
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500 flex items-center justify-center">
+                            <div
+                                class="transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 space-y-3">
+                                <button
+                                    class="bg-white text-black px-8 py-3 font-medium tracking-wider hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 w-48">
+                                    Quick View
+                                </button>
+                                <button
+                                    class="bg-black text-white px-8 py-3 font-medium tracking-wider hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 w-48">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-medium text-lg">Royal Bridal Lehenga</h3>
+                            <span class="text-lg font-medium">PKR 85,000</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Heavy zardozi work with precious stones</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm">5.0 (89)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div
+                    class="group relative bg-white overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Printed Suit"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Printed Suit Detail"
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+
+                        <div class="absolute top-4 right-4">
+                            <span
+                                class="bg-green-500 text-white text-xs px-3 py-1 uppercase tracking-widest">-30%</span>
+                        </div>
+
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500 flex items-center justify-center">
+                            <div
+                                class="transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 space-y-3">
+                                <button
+                                    class="bg-white text-black px-8 py-3 font-medium tracking-wider hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 w-48">
+                                    Quick View
+                                </button>
+                                <button
+                                    class="bg-black text-white px-8 py-3 font-medium tracking-wider hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 w-48">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-medium text-lg">Digital Print Suit</h3>
+                            <div>
+                                <span class="text-lg font-medium">PKR 12,500</span>
+                                <span class="text-gray-400 line-through text-sm ml-2">PKR 17,900</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Contemporary digital print on chiffon</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm">4.2 (67)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div
+                    class="group relative bg-white overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700">
+                    <div class="relative overflow-hidden h-96">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Evening Gown"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Evening Gown Back"
+                            class="absolute top-0 left-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="bg-blue-500 text-white text-xs px-3 py-1 uppercase tracking-widest">Exclusive</span>
+                        </div>
+
+                        <div
+                            class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500 flex items-center justify-center">
+                            <div
+                                class="transform translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 space-y-3">
+                                <button
+                                    class="bg-white text-black px-8 py-3 font-medium tracking-wider hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 w-48">
+                                    Quick View
+                                </button>
+                                <button
+                                    class="bg-black text-white px-8 py-3 font-medium tracking-wider hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 w-48">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-medium text-lg">Silk Evening Gown</h3>
+                            <span class="text-lg font-medium">PKR 32,000</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Pure silk with delicate beadwork</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm">4.7 (156)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All Button -->
+            <div class="text-center mt-16">
+                <a href="shop.html"
+                    class="inline-block border-2 border-black text-black px-12 py-4 font-medium tracking-wider uppercase hover:bg-black hover:text-white transition-all duration-500 transform hover:scale-105">
+                    View All Collection
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3: IMAGE GRID SECTION ========== -->
+    <section class="py-16" data-aos="fade-up" data-aos-delay="200">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Grid Item 1 -->
+                <div class="relative overflow-hidden group h-96 lg:h-auto">
+                    <img src="https://images.unsplash.com/photo-1520006403909-838d6b92c22e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Traditional Wear"
+                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end">
+                        <div
+                            class="p-8 text-white transform translate-y-10 group-hover:translate-y-0 transition-transform duration-700">
+                            <h3 class="text-2xl font-serif mb-2">Traditional</h3>
+                            <p class="text-white/80 mb-4">Timeless classics reimagined</p>
+                            <a href="#"
+                                class="inline-block border-b border-white pb-1 hover:border-transparent transition-all duration-300">Explore
+                                →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Item 2 -->
+                <div class="relative overflow-hidden group h-96 lg:h-auto">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Contemporary Fashion"
+                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end">
+                        <div
+                            class="p-8 text-white transform translate-y-10 group-hover:translate-y-0 transition-transform duration-700">
+                            <h3 class="text-2xl font-serif mb-2">Contemporary</h3>
+                            <p class="text-white/80 mb-4">Modern designs for today's woman</p>
+                            <a href="#"
+                                class="inline-block border-b border-white pb-1 hover:border-transparent transition-all duration-300">Discover
+                                →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Item 3 -->
+                <div class="relative overflow-hidden group h-96 lg:h-auto">
+                    <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Bridal Collection"
+                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end">
+                        <div
+                            class="p-8 text-white transform translate-y-10 group-hover:translate-y-0 transition-transform duration-700">
+                            <h3 class="text-2xl font-serif mb-2">Bridal</h3>
+                            <p class="text-white/80 mb-4">Dream dresses for your special day</p>
+                            <a href="#"
+                                class="inline-block border-b border-white pb-1 hover:border-transparent transition-all duration-300">View
+                                →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 4: NEW ARRIVALS ========== -->
+    <section class="py-24 bg-white" data-aos="fade-up">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-light mb-4 tracking-wider">NEW ARRIVALS</h2>
+                    <p class="text-gray-600">Fresh styles added weekly. Be the first to own them.</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <a href="new-arrivals.html"
+                        class="text-black border-b border-black pb-1 hover:border-transparent transition-all duration-300">
+                        View All New Arrivals <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- New Arrivals Slider -->
+            <div class="relative">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="new-arrivals-slider">
+                    <!-- Product items similar to featured section -->
+                    <!-- Add 8 product items here -->
+                </div>
+
+                <!-- Slider Navigation -->
+                <button
+                    class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-6 bg-white shadow-lg w-12 h-12 rounded-full flex items-center justify-center hover:bg-gray-50 transition-all duration-300">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button
+                    class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-6 bg-white shadow-lg w-12 h-12 rounded-full flex items-center justify-center hover:bg-gray-50 transition-all duration-300">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5: VIDEO BANNER ========== -->
+    <section class="relative h-[80vh] overflow-hidden" data-aos="fade-up">
+        <div class="absolute inset-0">
+            <!-- Video Background -->
+            <video autoplay muted loop playsinline class="w-full h-full object-cover">
+                <source src="/videos/bg.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-black/20"></div>
+        </div>
+
+        <div class="relative h-full flex items-center justify-center">
+            <div class="text-center text-white max-w-4xl px-6" data-aos="zoom-in" data-aos-delay="300">
+                <h2 class="text-5xl md:text-7xl font-serif font-light mb-8 tracking-wider">
+                    THE ART OF<br>FASHION
+                </h2>
+                <p class="text-xl font-light mb-12 max-w-2xl mx-auto leading-relaxed">
+                    Every piece tells a story. Watch our artisans create magic with traditional techniques and modern
+                    aesthetics.
+                </p>
+                <button
+                    class="video-play-button bg-white text-black px-10 py-4 rounded-full font-medium tracking-wider hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-play mr-3"></i> Watch Our Story
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6: LOOKBOOK PREVIEW ========== -->
+    <section class="py-24 bg-gray-50" data-aos="fade-up">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-light mb-6 tracking-wider">
+                    LOOKBOOK
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Style inspiration from our latest collections. See how real women style Nureh pieces.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Lookbook Item 1 -->
+                <div class="group relative overflow-hidden h-96">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Lookbook 1"
+                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end">
+                        <div
+                            class="p-8 text-white transform translate-y-8 group-hover:translate-y-0 transition-transform duration-700">
+                            <h3 class="text-2xl font-serif mb-2">Spring Editorial</h3>
+                            <p class="text-white/80 mb-4">Floral prints & light fabrics</p>
+                            <a href="lookbook.html"
+                                class="inline-flex items-center text-white hover:text-gray-300 transition-all duration-300">
+                                View Look <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add 5 more lookbook items -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Section 7: Category Showcase -->
+    <section class="py-24 bg-white" data-aos="fade-up">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-light mb-6 tracking-wider">
+                    SHOP BY CATEGORY
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Explore our curated collections designed for every occasion
+                </p>
+            </div>
+
+            <!-- Categories Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+
+                <!-- Category 1: Unstitched -->
+                <a href="unstitched.html"
+                    class="group relative overflow-hidden h-[500px] rounded-lg shadow-sm hover:shadow-2xl transition-all duration-700">
+                    <div class="absolute inset-0">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Unstitched Fabrics"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    </div>
+
+                    <div class="absolute inset-0 flex flex-col justify-between p-8">
+                        <div
+                            class="transform translate-y-6 group-hover:translate-y-0 transition-transform duration-700">
+                            <span class="inline-block text-white/80 text-sm uppercase tracking-widest mb-4">Premium
+                                Collection</span>
+                            <h3 class="text-3xl font-serif text-white mb-3">Unstitched</h3>
+                            <p class="text-white/70 text-sm mb-4">Customize your perfect outfit with our premium fabrics
+                            </p>
+                        </div>
+
+                        <div class="opacity-0 group-hover:opacity-100 transition-all duration-700 delay-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-medium">Starting from PKR 8,500</span>
+                                <span class="text-white bg-black/30 px-4 py-2 rounded-full text-sm">Shop Now →</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hover Overlay -->
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-500"></div>
+                </a>
+
+                <!-- Category 2: Ready to Wear -->
+                <a href="ready-to-wear.html"
+                    class="group relative overflow-hidden h-[500px] rounded-lg shadow-sm hover:shadow-2xl transition-all duration-700">
+                    <div class="absolute inset-0">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Ready to Wear"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    </div>
+
+                    <div class="absolute inset-0 flex flex-col justify-between p-8">
+                        <div
+                            class="transform translate-y-6 group-hover:translate-y-0 transition-transform duration-700">
+                            <span class="inline-block text-white/80 text-sm uppercase tracking-widest mb-4">Instant
+                                Style</span>
+                            <h3 class="text-3xl font-serif text-white mb-3">Ready to Wear</h3>
+                            <p class="text-white/70 text-sm mb-4">Perfectly tailored outfits for immediate occasions</p>
+                        </div>
+
+                        <div class="opacity-0 group-hover:opacity-100 transition-all duration-700 delay-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-medium">Starting from PKR 15,000</span>
+                                <span class="text-white bg-black/30 px-4 py-2 rounded-full text-sm">Shop Now →</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Category 3: Bridal -->
+                <a href="bridal.html"
+                    class="group relative overflow-hidden h-[500px] rounded-lg shadow-sm hover:shadow-2xl transition-all duration-700">
+                    <div class="absolute inset-0">
+                        <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Bridal Collection"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    </div>
+
+                    <div class="absolute inset-0 flex flex-col justify-between p-8">
+                        <div
+                            class="transform translate-y-6 group-hover:translate-y-0 transition-transform duration-700">
+                            <span class="inline-block text-white/80 text-sm uppercase tracking-widest mb-4">Luxury
+                                Edition</span>
+                            <h3 class="text-3xl font-serif text-white mb-3">Bridal</h3>
+                            <p class="text-white/70 text-sm mb-4">Handcrafted perfection for your special moments</p>
+                        </div>
+
+                        <div class="opacity-0 group-hover:opacity-100 transition-all duration-700 delay-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-medium">Starting from PKR 50,000</span>
+                                <span class="text-white bg-black/30 px-4 py-2 rounded-full text-sm">Shop Now →</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Category 4: Festive -->
+                <a href="festive.html"
+                    class="group relative overflow-hidden h-[500px] rounded-lg shadow-sm hover:shadow-2xl transition-all duration-700">
+                    <div class="absolute inset-0">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Festive Collection"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                    </div>
+
+                    <div class="absolute inset-0 flex flex-col justify-between p-8">
+                        <div
+                            class="transform translate-y-6 group-hover:translate-y-0 transition-transform duration-700">
+                            <span
+                                class="inline-block text-white/80 text-sm uppercase tracking-widest mb-4">Seasonal</span>
+                            <h3 class="text-3xl font-serif text-white mb-3">Festive</h3>
+                            <p class="text-white/70 text-sm mb-4">Celebrate in style with our exclusive festive wear</p>
+                        </div>
+
+                        <div class="opacity-0 group-hover:opacity-100 transition-all duration-700 delay-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white text-sm font-medium">Starting from PKR 12,000</span>
+                                <span class="text-white bg-black/30 px-4 py-2 rounded-full text-sm">Shop Now →</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Subcategories -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <a href="category.html"
+                    class="group flex flex-col items-center p-6 bg-gray-50 hover:bg-black transition-all duration-300 rounded-lg">
+                    <div
+                        class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 group-hover:bg-gray-100 transition-all duration-300">
+                        <i class="fas fa-tshirt text-2xl text-gray-600 group-hover:text-black"></i>
+                    </div>
+                    <span
+                        class="text-sm font-medium text-gray-700 group-hover:text-white transition-all duration-300">Kurtas</span>
+                </a>
+
+                <a href="category.html"
+                    class="group flex flex-col items-center p-6 bg-gray-50 hover:bg-black transition-all duration-300 rounded-lg">
+                    <div
+                        class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 group-hover:bg-gray-100 transition-all duration-300">
+                        <i class="fas fa-vest text-2xl text-gray-600 group-hover:text-black"></i>
+                    </div>
+                    <span
+                        class="text-sm font-medium text-gray-700 group-hover:text-white transition-all duration-300">Waistcoats</span>
+                </a>
+
+                <a href="category.html"
+                    class="group flex flex-col items-center p-6 bg-gray-50 hover:bg-black transition-all duration-300 rounded-lg">
+                    <div
+                        class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 group-hover:bg-gray-100 transition-all duration-300">
+                        <i class="fas fa-skirt text-2xl text-gray-600 group-hover:text-black"></i>
+                    </div>
+                    <span
+                        class="text-sm font-medium text-gray-700 group-hover:text-white transition-all duration-300">Lehengas</span>
+                </a>
+
+                <a href="category.html"
+                    class="group flex flex-col items-center p-6 bg-gray-50 hover:bg-black transition-all duration-300 rounded-lg">
+                    <div
+                        class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 group-hover:bg-gray-100 transition-all duration-300">
+                        <i class="fas fa-gem text-2xl text-gray-600 group-hover:text-black"></i>
+                    </div>
+                    <span
+                        class="text-sm font-medium text-gray-700 group-hover:text-white transition-all duration-300">Bridal
+                        Sets</span>
+                </a>
+
+                <a href="category.html"
+                    class="group flex flex-col items-center p-6 bg-gray-50 hover:bg-black transition-all duration-300 rounded-lg">
+                    <div
+                        class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 group-hover:bg-gray-100 transition-all duration-300">
+                        <i class="fas fa-scarf text-2xl text-gray-600 group-hover:text-black"></i>
+                    </div>
+                    <span
+                        class="text-sm font-medium text-gray-700 group-hover:text-white transition-all duration-300">Dupattas</span>
+                </a>
+
+                <a href="category.html"
+                    class="group flex flex-col items-center p-6 bg-gray-50 hover:bg-black transition-all duration-300 rounded-lg">
+                    <div
+                        class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 group-hover:bg-gray-100 transition-all duration-300">
+                        <i class="fas fa-heart text-2xl text-gray-600 group-hover:text-black"></i>
+                    </div>
+                    <span
+                        class="text-sm font-medium text-gray-700 group-hover:text-white transition-all duration-300">Accessories</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Section 8: Promotional Banner -->
+    <section class="py-20 bg-gradient-to-r from-purple-900 via-purple-800 to-pink-800 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-64 h-64 rounded-full bg-white blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-pink-500 blur-3xl"></div>
+        </div>
+
+        <!-- Animated Circles -->
+        <div class="absolute top-1/4 left-10 w-4 h-4 rounded-full bg-white/30 animate-ping"></div>
+        <div class="absolute bottom-1/4 right-20 w-6 h-6 rounded-full bg-pink-300/30 animate-ping"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-10 right-1/4 w-3 h-3 rounded-full bg-white/20 animate-ping"
+            style="animation-delay: 2s;"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-block mb-8">
+                    <span
+                        class="inline-block px-6 py-2 bg-white/20 text-white text-sm uppercase tracking-widest rounded-full backdrop-blur-sm">
+                        Limited Time Offer
+                    </span>
+                </div>
+
+                <h2 class="text-4xl md:text-6xl font-serif text-white mb-6 tracking-tight leading-tight">
+                    SUMMER SALE<br>
+                    <span class="text-yellow-300">UP TO 50% OFF</span>
+                </h2>
+
+                <p class="text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Refresh your wardrobe with our exclusive summer collection. Premium fabrics, exquisite designs, all
+                    at unbeatable prices.
+                </p>
+
+                <!-- Countdown Timer -->
+                <div class="flex justify-center items-center space-x-4 mb-12" id="countdown">
+                    <div class="text-center">
+                        <div class="w-20 h-20 rounded-lg bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                            <span class="text-3xl font-bold text-white" id="days">00</span>
+                        </div>
+                        <span class="text-white/70 text-sm mt-2 block">Days</span>
+                    </div>
+
+                    <span class="text-white text-2xl">:</span>
+
+                    <div class="text-center">
+                        <div class="w-20 h-20 rounded-lg bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                            <span class="text-3xl font-bold text-white" id="hours">00</span>
+                        </div>
+                        <span class="text-white/70 text-sm mt-2 block">Hours</span>
+                    </div>
+
+                    <span class="text-white text-2xl">:</span>
+
+                    <div class="text-center">
+                        <div class="w-20 h-20 rounded-lg bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                            <span class="text-3xl font-bold text-white" id="minutes">00</span>
+                        </div>
+                        <span class="text-white/70 text-sm mt-2 block">Minutes</span>
+                    </div>
+
+                    <span class="text-white text-2xl">:</span>
+
+                    <div class="text-center">
+                        <div class="w-20 h-20 rounded-lg bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                            <span class="text-3xl font-bold text-white" id="seconds">00</span>
+                        </div>
+                        <span class="text-white/70 text-sm mt-2 block">Seconds</span>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="sale.html"
+                        class="inline-block bg-white text-purple-900 px-10 py-4 font-bold tracking-wider uppercase rounded-full hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                        Shop Sale Now
+                    </a>
+                    <a href="collections.html"
+                        class="inline-block border-2 border-white text-white px-10 py-4 font-bold tracking-wider uppercase rounded-full hover:bg-white hover:text-purple-900 transition-all duration-300">
+                        View Collections
+                    </a>
+                </div>
+
+                <!-- Terms -->
+                <p class="text-white/60 text-sm mt-10">
+                    *Offer valid until stocks last. Excludes bridal collection. Cannot be combined with other offers.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Section 9: Best Sellers -->
+    <section class="py-24 bg-gray-50" data-aos="fade-up">
+        <div class="container mx-auto px-6">
+            <!-- Section Header with Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between mb-16">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-light mb-4 tracking-wider">
+                        BEST SELLERS
+                    </h2>
+                    <p class="text-gray-600">Our customers' most loved pieces this season</p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="mt-8 lg:mt-0">
+                    <div class="inline-flex bg-white rounded-full p-1 shadow-sm">
+                        <button
+                            class="tab-btn active px-6 py-3 rounded-full text-sm font-medium transition-all duration-300"
+                            data-category="all">
+                            All Products
+                        </button>
+                        <button class="tab-btn px-6 py-3 rounded-full text-sm font-medium transition-all duration-300"
+                            data-category="unstitched">
+                            Unstitched
+                        </button>
+                        <button class="tab-btn px-6 py-3 rounded-full text-sm font-medium transition-all duration-300"
+                            data-category="ready">
+                            Ready to Wear
+                        </button>
+                        <button class="tab-btn px-6 py-3 rounded-full text-sm font-medium transition-all duration-300"
+                            data-category="bridal">
+                            Bridal
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="best-sellers-grid">
+
+                <!-- Product 1 -->
+                <div class="product-card group bg-white overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700"
+                    data-category="unstitched">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Embroidered Suit"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+
+                        <!-- Sale Badge -->
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-red-500 text-white text-xs px-3 py-1 uppercase tracking-widest">-25%</span>
+                        </div>
+
+                        <!-- Sold Counter -->
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-black/80 text-white text-xs px-3 py-1 rounded-full">
+                                <i class="fas fa-fire mr-1"></i> 152 Sold
+                            </span>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div
+                            class="absolute bottom-4 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                            <div class="flex space-x-2">
+                                <button
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center hover:bg-gray-100 transition-all duration-300">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center hover:bg-gray-100 transition-all duration-300">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center hover:bg-gray-100 transition-all duration-300">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-medium text-lg">Silk Embroidered Suit</h3>
+                            <div>
+                                <span class="text-lg font-medium">PKR 18,500</span>
+                                <span class="text-gray-400 line-through text-sm ml-2">PKR 24,500</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Pure silk with hand embroidery</p>
+
+                        <!-- Rating & Sales -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm">4.7</span>
+                            </div>
+                            <span class="text-green-600 text-sm font-medium">
+                                <i class="fas fa-chart-line mr-1"></i> Bestseller
+                            </span>
+                        </div>
+
+                        <!-- Size Options -->
+                        <div class="mt-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                            <div class="flex space-x-2">
+                                <span class="text-xs px-3 py-1 border rounded">S</span>
+                                <span class="text-xs px-3 py-1 border rounded bg-black text-white">M</span>
+                                <span class="text-xs px-3 py-1 border rounded">L</span>
+                                <span class="text-xs px-3 py-1 border rounded">XL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group bg-white overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700"
+                    data-category="ready">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Evening Gown"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-black/80 text-white text-xs px-3 py-1 rounded-full">
+                                <i class="fas fa-fire mr-1"></i> 98 Sold
+                            </span>
+                        </div>
+
+                        <!-- Color Options -->
+                        <div
+                            class="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                            <div class="flex space-x-2">
+                                <span class="w-5 h-5 rounded-full bg-red-500 border border-white shadow"></span>
+                                <span class="w-5 h-5 rounded-full bg-blue-500 border border-white shadow"></span>
+                                <span class="w-5 h-5 rounded-full bg-green-500 border border-white shadow"></span>
+                                <span class="w-5 h-5 rounded-full bg-purple-500 border border-white shadow"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-medium text-lg">Designer Evening Gown</h3>
+                            <span class="text-lg font-medium">PKR 35,000</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Sequined evening dress with train</p>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm">5.0</span>
+                            </div>
+                            <span class="text-green-600 text-sm font-medium">
+                                <i class="fas fa-bolt mr-1"></i> Trending
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group bg-white overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700"
+                    data-category="bridal">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Bridal Lehenga"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+
+                        <div class="absolute top-4 left-4">
+                            <span
+                                class="bg-purple-600 text-white text-xs px-3 py-1 uppercase tracking-widest">Exclusive</span>
+                        </div>
+
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-black/80 text-white text-xs px-3 py-1 rounded-full">
+                                <i class="fas fa-fire mr-1"></i> 45 Sold
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-medium text-lg">Royal Bridal Lehenga</h3>
+                            <span class="text-lg font-medium">PKR 120,000</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Heavy zardozi and precious stones</p>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm">4.8</span>
+                            </div>
+                            <span class="text-green-600 text-sm font-medium">
+                                <i class="fas fa-crown mr-1"></i> Luxury
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card group bg-white overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700"
+                    data-category="unstitched">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Printed Lawn"
+                            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-black/80 text-white text-xs px-3 py-1 rounded-full">
+                                <i class="fas fa-fire mr-1"></i> 210 Sold
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-medium text-lg">Digital Print Lawn 3PC</h3>
+                            <div>
+                                <span class="text-lg font-medium">PKR 9,900</span>
+                                <span class="text-gray-400 line-through text-sm ml-2">PKR 14,500</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Premium lawn with digital prints</p>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400 mr-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm">4.0</span>
+                            </div>
+                            <span class="text-green-600 text-sm font-medium">
+                                <i class="fas fa-rocket mr-1"></i> Fast Selling
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All Button -->
+            <div class="text-center mt-16">
+                <a href="bestsellers.html"
+                    class="inline-flex items-center border-2 border-black text-black px-12 py-4 font-medium tracking-wider uppercase hover:bg-black hover:text-white transition-all duration-500 transform hover:scale-105">
+                    View All Best Sellers
+                    <i class="fas fa-arrow-right ml-3"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Section 10: Full Width Image -->
+    <section class="relative h-[90vh] overflow-hidden" data-aos="fade-up">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                alt="Luxury Fashion Showcase" class="w-full h-full object-cover animate-image-zoom">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+        </div>
+
+        <div class="relative h-full flex items-center">
+            <div class="container mx-auto px-6">
+                <div class="max-w-2xl" data-aos="fade-right" data-aos-delay="300">
+                    <span
+                        class="inline-block text-white/80 text-sm uppercase tracking-widest mb-6 border-l-4 border-gold-500 pl-4">
+                        Luxury Redefined
+                    </span>
+
+                    <h2 class="text-5xl md:text-7xl font-serif text-white mb-8 leading-tight">
+                        ELEVATE YOUR<br>
+                        <span class="text-gold-300">STYLE JOURNEY</span>
+                    </h2>
+
+                    <p class="text-xl text-white/80 mb-10 leading-relaxed max-w-xl">
+                        Where timeless tradition meets contemporary elegance. Every piece is crafted with passion,
+                        precision, and perfection.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center text-white">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-award text-gold-300"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-1">Premium Quality</h4>
+                                <p class="text-sm text-white/70">Finest fabrics & craftsmanship</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center text-white">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-user-check text-gold-300"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-1">Perfect Fit Guarantee</h4>
+                                <p class="text-sm text-white/70">Custom tailoring available</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center text-white">
+                            <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mr-4">
+                                <i class="fas fa-truck text-gold-300"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-1">Free Shipping</h4>
+                                <p class="text-sm text-white/70">On orders above PKR 5,000</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 flex flex-wrap gap-4">
+                        <a href="about.html"
+                            class="inline-block bg-gold-500 text-black px-10 py-4 font-medium tracking-wider uppercase hover:bg-gold-600 transition-all duration-300 transform hover:scale-105">
+                            Our Story
+                        </a>
+                        <a href="contact.html"
+                            class="inline-block border-2 border-white text-white px-10 py-4 font-medium tracking-wider uppercase hover:bg-white hover:text-black transition-all duration-300">
+                            Book Consultation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Counter -->
+        <div class="absolute bottom-0 left-0 right-0 bg-black/30 backdrop-blur-sm">
+            <div class="container mx-auto px-6 py-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-white mb-2" data-count="15">0</div>
+                        <p class="text-white/70 text-sm uppercase tracking-widest">Years Experience</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-white mb-2" data-count="5000">0</div>
+                        <p class="text-white/70 text-sm uppercase tracking-widest">Happy Customers</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-white mb-2" data-count="120">0</div>
+                        <p class="text-white/70 text-sm uppercase tracking-widest">Design Awards</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-white mb-2" data-count="50">0</div>
+                        <p class="text-white/70 text-sm uppercase tracking-widest">Cities Served</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 11: Testimonials -->
+    <section class="py-24 bg-white" data-aos="fade-up">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="inline-block text-gold-500 text-sm uppercase tracking-widest mb-4">
+                    <i class="fas fa-star mr-2"></i> Customer Love
+                </span>
+                <h2 class="text-4xl md:text-5xl font-serif font-light mb-6 tracking-wider">
+                    WHAT OUR CUSTOMERS SAY
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Join thousands of satisfied customers who trust Nureh for their special moments
+                </p>
+            </div>
+
+            <!-- Testimonials Slider -->
+            <div class="relative">
+                <!-- Slider Container -->
+                <div class="overflow-hidden">
+                    <div class="flex transition-transform duration-700 ease-in-out" id="testimonial-slider">
+
+                        <!-- Testimonial 1 -->
+                        <div class="w-full md:w-1/3 px-4 flex-shrink-0">
+                            <div
+                                class="bg-gray-50 p-8 rounded-2xl h-full transform hover:-translate-y-2 transition-all duration-500 group hover:shadow-2xl">
+                                <!-- Rating -->
+                                <div class="flex text-gold-400 mb-6">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+
+                                <!-- Quote -->
+                                <div class="relative mb-8">
+                                    <i class="fas fa-quote-left text-4xl text-gray-200 absolute -top-2 -left-2"></i>
+                                    <p class="text-gray-700 text-lg leading-relaxed relative z-10 pl-8">
+                                        "My bridal lehenga from Nureh was absolutely stunning! The craftsmanship was
+                                        beyond my expectations. Every stitch was perfect, and the fit was just magical."
+                                    </p>
+                                </div>
+
+                                <!-- Customer Info -->
+                                <div class="flex items-center pt-6 border-t border-gray-200">
+                                    <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+                                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                            alt="Sarah Khan" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg">Sarah Khan</h4>
+                                        <p class="text-gray-600 text-sm">Bride • Islamabad</p>
+                                        <div class="flex items-center mt-1">
+                                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Verified
+                                                Purchase</span>
+                                            <span class="text-xs text-gray-500 ml-2">2 weeks ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Product Preview -->
+                                <div
+                                    class="mt-6 pt-6 border-t border-gray-200 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                    <div class="flex items-center">
+                                        <div class="w-16 h-16 rounded overflow-hidden mr-3">
+                                            <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                                alt="Bridal Lehenga" class="w-full h-full object-cover">
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium">Royal Bridal Lehenga</p>
+                                            <p class="text-xs text-gray-600">PKR 95,000</p>
+                                        </div>
+                                        <button class="text-black hover:text-gold-500 transition-colors duration-300">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="w-full md:w-1/3 px-4 flex-shrink-0">
+                            <div
+                                class="bg-gray-50 p-8 rounded-2xl h-full transform hover:-translate-y-2 transition-all duration-500 group hover:shadow-2xl">
+                                <div class="flex text-gold-400 mb-6">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+
+                                <div class="relative mb-8">
+                                    <i class="fas fa-quote-left text-4xl text-gray-200 absolute -top-2 -left-2"></i>
+                                    <p class="text-gray-700 text-lg leading-relaxed relative z-10 pl-8">
+                                        "The fabric quality of their unstitched collection is exceptional. I've been
+                                        shopping with Nureh for 3 years and they never disappoint. Perfect for everyday
+                                        wear!"
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center pt-6 border-t border-gray-200">
+                                    <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+                                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                            alt="Ayesha Ahmed" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg">Ayesha Ahmed</h4>
+                                        <p class="text-gray-600 text-sm">Regular Customer • Karachi</p>
+                                        <div class="flex items-center mt-1">
+                                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">12
+                                                Purchases</span>
+                                            <span class="text-xs text-gray-500 ml-2">1 month ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="mt-6 pt-6 border-t border-gray-200 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                    <div class="flex items-center">
+                                        <div class="w-16 h-16 rounded overflow-hidden mr-3">
+                                            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                                alt="Lawn Suit" class="w-full h-full object-cover">
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium">Premium Lawn Collection</p>
+                                            <p class="text-xs text-gray-600">PKR 8,500</p>
+                                        </div>
+                                        <button class="text-black hover:text-gold-500 transition-colors duration-300">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="w-full md:w-1/3 px-4 flex-shrink-0">
+                            <div
+                                class="bg-gray-50 p-8 rounded-2xl h-full transform hover:-translate-y-2 transition-all duration-500 group hover:shadow-2xl">
+                                <div class="flex text-gold-400 mb-6">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+
+                                <div class="relative mb-8">
+                                    <i class="fas fa-quote-left text-4xl text-gray-200 absolute -top-2 -left-2"></i>
+                                    <p class="text-gray-700 text-lg leading-relaxed relative z-10 pl-8">
+                                        "Perfect for weddings! The ready-to-wear collection saved me during the wedding
+                                        season. Delivery was super fast and packaging was luxurious. Highly
+                                        recommended!"
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center pt-6 border-t border-gray-200">
+                                    <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+                                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                            alt="Fatima Raza" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg">Fatima Raza</h4>
+                                        <p class="text-gray-600 text-sm">Event Planner • Lahore</p>
+                                        <div class="flex items-center mt-1">
+                                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Bulk
+                                                Order</span>
+                                            <span class="text-xs text-gray-500 ml-2">3 days ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="mt-6 pt-6 border-t border-gray-200 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                    <div class="flex items-center">
+                                        <div class="w-16 h-16 rounded overflow-hidden mr-3">
+                                            <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                                alt="Evening Gown" class="w-full h-full object-cover">
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium">Designer Evening Gown</p>
+                                            <p class="text-xs text-gray-600">PKR 28,000</p>
+                                        </div>
+                                        <button class="text-black hover:text-gold-500 transition-colors duration-300">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 4 -->
+                        <div class="w-full md:w-1/3 px-4 flex-shrink-0">
+                            <div
+                                class="bg-gray-50 p-8 rounded-2xl h-full transform hover:-translate-y-2 transition-all duration-500 group hover:shadow-2xl">
+                                <div class="flex text-gold-400 mb-6">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+
+                                <div class="relative mb-8">
+                                    <i class="fas fa-quote-left text-4xl text-gray-200 absolute -top-2 -left-2"></i>
+                                    <p class="text-gray-700 text-lg leading-relaxed relative z-10 pl-8">
+                                        "Customer service is outstanding! They helped me customize my outfit exactly how
+                                        I wanted. The attention to detail is remarkable. Will definitely shop again!"
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center pt-6 border-t border-gray-200">
+                                    <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                            alt="Zainab Ali" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg">Zainab Ali</h4>
+                                        <p class="text-gray-600 text-sm">First-time Buyer • Dubai</p>
+                                        <div class="flex items-center mt-1">
+                                            <span
+                                                class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">International</span>
+                                            <span class="text-xs text-gray-500 ml-2">2 weeks ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="mt-6 pt-6 border-t border-gray-200 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                    <div class="flex items-center">
+                                        <div class="w-16 h-16 rounded overflow-hidden mr-3">
+                                            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
+                                                alt="Embroidered Suit" class="w-full h-full object-cover">
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium">Custom Embroidered Suit</p>
+                                            <p class="text-xs text-gray-600">PKR 22,500</p>
+                                        </div>
+                                        <button class="text-black hover:text-gold-500 transition-colors duration-300">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Slider Navigation -->
+                <button
+                    class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-6 bg-white shadow-xl w-12 h-12 rounded-full flex items-center justify-center hover:bg-gray-50 transition-all duration-300 z-10"
+                    id="prev-testimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button
+                    class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-6 bg-white shadow-xl w-12 h-12 rounded-full flex items-center justify-center hover:bg-gray-50 transition-all duration-300 z-10"
+                    id="next-testimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <!-- Dots Indicator -->
+                <div class="flex justify-center mt-12 space-x-2">
+                    <button
+                        class="w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 testimonial-dot active"></button>
+                    <button
+                        class="w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 testimonial-dot"></button>
+                    <button
+                        class="w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 testimonial-dot"></button>
+                    <button
+                        class="w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-all duration-300 testimonial-dot"></button>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="mt-20 pt-12 border-t border-gray-200">
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">4.9/5</div>
+                        <p class="text-gray-600 text-sm">Average Rating</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">5000+</div>
+                        <p class="text-gray-600 text-sm">Happy Customers</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">98%</div>
+                        <p class="text-gray-600 text-sm">Would Recommend</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">24/7</div>
+                        <p class="text-gray-600 text-sm">Customer Support</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">15+</div>
+                        <p class="text-gray-600 text-sm">Countries Served</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">100%</div>
+                        <p class="text-gray-600 text-sm">Secure Payments</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Write Review CTA -->
+            <div class="mt-16 text-center">
+                <a href="reviews.html"
+                    class="inline-flex items-center text-black border-b-2 border-black pb-1 hover:border-transparent transition-all duration-300">
+                    <i class="fas fa-pen mr-3"></i> Write Your Review
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Section 12: Instagram Gallery -->
+    <!-- ========== SECTION 12: INSTAGRAM GALLERY ========== -->
+    <section class="py-24 bg-gray-300 text-white" data-aos="fade-up">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center justify-center mb-6">
+                    <i class="fab fa-instagram text-3xl mr-4"></i>
+                    <span class="text-2xl font-serif tracking-widest">@NUREH.PK</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-serif font-light mb-6 tracking-wider">
+                    FOLLOW OUR STYLE
+                </h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                    Join our community of fashion lovers. Tag <span class="text-pink-400">@nureh.pk</span> for a chance
+                    to be featured!
+                </p>
+            </div>
+
+            <!-- Instagram Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 mb-12">
+                <!-- Instagram Post 1 -->
+                <a href="https://instagram.com" target="_blank" class="group relative overflow-hidden h-64 md:h-80">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Instagram Post"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center justify-between text-white">
+                                <span class="text-sm">
+                                    <i class="fas fa-heart mr-1"></i> 1.2k
+                                </span>
+                                <span class="text-sm">
+                                    <i class="fas fa-comment mr-1"></i> 45
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Instagram Logo Overlay -->
+                    <div
+                        class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 flex items-center justify-center">
+                            <i class="fab fa-instagram text-white text-xl"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Instagram Post 2 -->
+                <a href="https://instagram.com" target="_blank" class="group relative overflow-hidden h-64 md:h-80">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Instagram Post"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center justify-between text-white">
+                                <span class="text-sm">
+                                    <i class="fas fa-heart mr-1"></i> 2.4k
+                                </span>
+                                <span class="text-sm">
+                                    <i class="fas fa-comment mr-1"></i> 89
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 flex items-center justify-center">
+                            <i class="fab fa-instagram text-white text-xl"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Instagram Post 3 -->
+                <a href="https://instagram.com" target="_blank"
+                    class="group relative overflow-hidden h-64 md:h-80 md:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Instagram Post"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="text-white">
+                                <p class="text-sm font-medium">Featured Customer</p>
+                                <p class="text-xs text-gray-300">@sarah_khan wearing our Summer Collection</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-black/60 text-white text-xs px-3 py-1 rounded-full">Featured</span>
+                    </div>
+                    <div
+                        class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 flex items-center justify-center">
+                            <i class="fab fa-instagram text-white text-xl"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Instagram Post 4 -->
+                <a href="https://instagram.com" target="_blank" class="group relative overflow-hidden h-64 md:h-80">
+                    <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Instagram Post"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center justify-between text-white">
+                                <span class="text-sm">
+                                    <i class="fas fa-heart mr-1"></i> 3.1k
+                                </span>
+                                <span class="text-sm">
+                                    <i class="fas fa-comment mr-1"></i> 120
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 flex items-center justify-center">
+                            <i class="fab fa-instagram text-white text-xl"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Instagram Post 5 -->
+                <a href="https://instagram.com" target="_blank" class="group relative overflow-hidden h-64 md:h-80">
+                    <img src="https://images.unsplash.com/photo-1574201635302-388dd92a4c3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Instagram Post"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center justify-between text-white">
+                                <span class="text-sm">
+                                    <i class="fas fa-heart mr-1"></i> 4.5k
+                                </span>
+                                <span class="text-sm">
+                                    <i class="fas fa-comment mr-1"></i> 210
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 flex items-center justify-center">
+                            <i class="fab fa-instagram text-white text-xl"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Instagram Post 6 - Reel -->
+                <a href="https://instagram.com" target="_blank" class="group relative overflow-hidden h-64 md:h-80">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                        alt="Instagram Reel"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <div class="flex items-center justify-between text-white">
+                                <span class="text-sm">
+                                    <i class="fas fa-play mr-1"></i> Reel
+                                </span>
+                                <span class="text-sm">
+                                    45k views
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Reel Play Button -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center">
+                                <i class="fas fa-play text-black"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute top-4 right-4">
+                        <span
+                            class="bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xs px-3 py-1 rounded-full">REEL</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Follow Button -->
+            <div class="text-center">
+                <a href="https://instagram.com/nureh.pk" target="_blank"
+                    class="inline-flex items-center bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white px-10 py-4 rounded-full font-medium tracking-wider hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                    <i class="fab fa-instagram mr-3 text-xl"></i>
+                    Follow Us on Instagram
+                </a>
+            </div>
+
+            <!-- Hashtags -->
+            <div class="mt-12 text-center">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span
+                        class="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">#NurehStyle</span>
+                    <span
+                        class="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">#NurehBridal</span>
+                    <span
+                        class="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">#NurehUnstitched</span>
+                    <span
+                        class="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">#PakistaniFashion</span>
+                    <span
+                        class="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">#LuxuryWear</span>
+                    <span
+                        class="text-gray-400 hover:text-white transition-colors duration-300 cursor-pointer">#DesignerOutfits</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 13: Newsletter -->
+    <section class="py-24 bg-gray-50" data-aos="fade-up">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-r from-white via-white to-gray-50 rounded-3xl shadow-xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <!-- Left Side - Illustration -->
+                        <div
+                            class="bg-gradient-to-br from-purple-50 to-pink-50 p-12 flex flex-col justify-center relative overflow-hidden">
+                            <!-- Pattern -->
+                            <div
+                                class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-purple-200/30 to-pink-200/30 rounded-full -translate-y-32 translate-x-32">
+                            </div>
+                            <div
+                                class="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-purple-100/20 to-pink-100/20 rounded-full -translate-x-48 translate-y-48">
+                            </div>
+
+                            <div class="relative z-10">
+                                <div
+                                    class="w-20 h-20 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center mb-8 mx-auto">
+                                    <i class="fas fa-envelope-open-text text-white text-3xl"></i>
+                                </div>
+
+                                <h3 class="text-3xl font-serif text-center mb-6">
+                                    Join Our Fashion Family
+                                </h3>
+
+                                <ul class="space-y-4">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Exclusive early access to new collections</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Members-only sales & special offers</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Style tips & fashion inspiration</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>First look at lookbooks & editorials</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mt-12 pt-8 border-t border-gray-200">
+                                    <div class="flex items-center justify-center">
+                                        <div class="flex -space-x-4">
+                                            <div class="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+                                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                                    alt="Member" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+                                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                                    alt="Member" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+                                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                                    alt="Member" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="w-12 h-12 rounded-full border-2 border-white overflow-hidden">
+                                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                                    alt="Member" class="w-full h-full object-cover">
+                                            </div>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="font-medium">+5,000 Subscribers</p>
+                                            <p class="text-sm text-gray-600">Already enjoying exclusive benefits</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side - Form -->
+                        <div class="p-12">
+                            <div class="text-center mb-10">
+                                <h2 class="text-4xl font-serif mb-4">Stay in Style</h2>
+                                <p class="text-gray-600">Get 15% off your first order when you subscribe</p>
+                            </div>
+
+                            <!-- Newsletter Form -->
+                            <form id="newsletter-form" class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-user text-gray-400"></i>
+                                        </div>
+                                        <input type="text" required
+                                            class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300"
+                                            placeholder="Enter your name">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                    <div class="relative">
+                                        <div
+                                            class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <i class="fas fa-envelope text-gray-400"></i>
+                                        </div>
+                                        <input type="email" required
+                                            class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300"
+                                            placeholder="your@email.com">
+                                    </div>
+                                </div>
+
+                                <!-- Preferences -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">What are you interested
+                                        in?</label>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <label
+                                            class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300">
+                                            <input type="checkbox" name="interest" value="unstitched"
+                                                class="mr-3 rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                                            <span>Unstitched</span>
+                                        </label>
+                                        <label
+                                            class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300">
+                                            <input type="checkbox" name="interest" value="ready"
+                                                class="mr-3 rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                                            <span>Ready to Wear</span>
+                                        </label>
+                                        <label
+                                            class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300">
+                                            <input type="checkbox" name="interest" value="bridal"
+                                                class="mr-3 rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                                            <span>Bridal</span>
+                                        </label>
+                                        <label
+                                            class="flex items-center p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors duration-300">
+                                            <input type="checkbox" name="interest" value="sale"
+                                                class="mr-3 rounded border-gray-300 text-purple-600 focus:ring-purple-500">
+                                            <span>Sales & Offers</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Coupon Display -->
+                                <div
+                                    class="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-lg p-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="font-medium">Your Welcome Gift</p>
+                                            <p class="text-sm text-gray-600">15% off coupon code</p>
+                                        </div>
+                                        <div class="bg-white px-4 py-2 rounded border border-dashed border-purple-300">
+                                            <code class="text-purple-600 font-bold">NUREH15</code>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-4 rounded-lg font-medium tracking-wider hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                                    Subscribe Now & Get 15% Off
+                                </button>
+
+                                <p class="text-xs text-gray-500 text-center">
+                                    By subscribing, you agree to our Privacy Policy and consent to receive updates.
+                                    <br>You can unsubscribe at any time.
+                                </p>
+                            </form>
+
+                            <!-- Success Message -->
+                            <div id="success-message"
+                                class="hidden mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
+                                    <div>
+                                        <p class="font-medium text-green-800">Successfully Subscribed!</p>
+                                        <p class="text-sm text-green-600">Check your email for confirmation and your 15%
+                                            off coupon.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ <!-- ========== SECTION 18: FINAL CTA BANNER ========== -->
+    <section class="py-24 bg-gradient-to-r from-purple-50 via-white to-pink-50 relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute top-0 left-0 w-72 h-72 bg-purple-200/20 rounded-full -translate-x-36 -translate-y-36">
+        </div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-pink-200/20 rounded-full translate-x-48 translate-y-48">
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <!-- Left Side - Text -->
+                        <div class="p-12 lg:p-16 flex flex-col justify-center">
+                            <span class="inline-block text-purple-600 text-sm uppercase tracking-widest mb-4">
+                                Ready to Elevate Your Style?
+                            </span>
+
+                            <h2 class="text-4xl md:text-5xl font-serif mb-8 leading-tight">
+                                Experience Luxury<br>
+                                <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">Fashion
+                                    Like Never Before</span>
+                            </h2>
+
+                            <p class="text-gray-600 text-lg mb-10 leading-relaxed">
+                                From everyday elegance to grand occasions, discover pieces that tell your story.
+                                Join thousands of satisfied customers who trust Nureh for their fashion journey.
+                            </p>
+
+                            <!-- Features -->
+                            <div class="grid grid-cols-2 gap-6 mb-12">
+                                <div class="flex items-center">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                                        <i class="fas fa-truck text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Free Shipping</p>
+                                        <p class="text-sm text-gray-500">Over PKR 5,000</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center mr-4">
+                                        <i class="fas fa-undo text-pink-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Easy Returns</p>
+                                        <p class="text-sm text-gray-500">14-Day Policy</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                                        <i class="fas fa-shield-alt text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Secure Payment</p>
+                                        <p class="text-sm text-gray-500">100% Protected</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center mr-4">
+                                        <i class="fas fa-headset text-pink-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">24/7 Support</p>
+                                        <p class="text-sm text-gray-500">Always Available</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CTA Buttons -->
+                            <div class="flex flex-wrap gap-4">
+                                <a href="shop.html"
+                                    class="inline-flex items-center bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-4 rounded-full font-medium tracking-wider hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                                    Start Shopping
+                                    <i class="fas fa-arrow-right ml-3"></i>
+                                </a>
+                                <a href="contact.html"
+                                    class="inline-flex items-center border-2 border-gray-800 text-gray-800 px-10 py-4 rounded-full font-medium tracking-wider hover:bg-gray-800 hover:text-white transition-all duration-300">
+                                    Book Consultation
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Right Side - Image -->
+                        <div class="relative lg:block hidden">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-r from-white via-transparent to-transparent z-10">
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Luxury Fashion" class="w-full h-full object-cover">
+
+                            <!-- Floating Badge -->
+                            <div class="absolute top-8 right-8 bg-white rounded-2xl p-6 shadow-2xl animate-float">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-purple-600 mb-1">4.9</div>
+                                    <div class="flex text-yellow-400 justify-center mb-2">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-600">Customer Rating</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Element 2 -->
+                            <div class="absolute bottom-8 left-8 bg-black text-white rounded-2xl p-6 shadow-2xl animate-float"
+                                style="animation-delay: 2s;">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold mb-2">5000+</div>
+                                    <p class="text-sm text-gray-300">Happy Customers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">15+</div>
+                        <p class="text-gray-600">Years Experience</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">50+</div>
+                        <p class="text-gray-600">Cities Served</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">120+</div>
+                        <p class="text-gray-600">Design Awards</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">100%</div>
+                        <p class="text-gray-600">Satisfaction Guarantee</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 14-17: Footer Sections -->
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-black text-white">
+        <!-- Top Footer - Main Links -->
+        <div class="border-b border-gray-800">
+            <div class="container mx-auto px-6 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+
+                    <!-- Brand Column -->
+                    <div class="lg:col-span-2">
+                        <a href="index.html" class="text-3xl font-serif font-bold mb-6 inline-block">
+                            NUREH
+                        </a>
+                        <p class="text-gray-400 mb-8 max-w-md leading-relaxed">
+                            Redefining luxury fashion since 2009. We blend traditional craftsmanship with contemporary
+                            designs to create timeless pieces for the modern woman.
+                        </p>
+
+                        <!-- Social Links -->
+                        <div class="flex space-x-4 mb-8">
+                            <a href="https://facebook.com" target="_blank"
+                                class="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center hover:bg-blue-600 transition-all duration-300 group">
+                                <i
+                                    class="fab fa-facebook-f group-hover:scale-110 transition-transform duration-300"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank"
+                                class="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center hover:bg-gradient-to-r hover:from-purple-600 hover:via-pink-600 hover:to-orange-500 transition-all duration-300 group">
+                                <i class="fab fa-instagram group-hover:scale-110 transition-transform duration-300"></i>
+                            </a>
+                            <a href="https://pinterest.com" target="_blank"
+                                class="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center hover:bg-red-600 transition-all duration-300 group">
+                                <i
+                                    class="fab fa-pinterest-p group-hover:scale-110 transition-transform duration-300"></i>
+                            </a>
+                            <a href="https://youtube.com" target="_blank"
+                                class="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center hover:bg-red-600 transition-all duration-300 group">
+                                <i class="fab fa-youtube group-hover:scale-110 transition-transform duration-300"></i>
+                            </a>
+                            <a href="https://tiktok.com" target="_blank"
+                                class="w-12 h-12 rounded-full bg-gray-900 flex items-center justify-center hover:bg-black transition-all duration-300 group">
+                                <i class="fab fa-tiktok group-hover:scale-110 transition-transform duration-300"></i>
+                            </a>
+                        </div>
+
+                        <!-- App Store Badges -->
+                        <div class="flex space-x-4">
+                            <a href="#" class="inline-block">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                                    alt="App Store"
+                                    class="h-12 opacity-80 hover:opacity-100 transition-opacity duration-300">
+                            </a>
+                            <a href="#" class="inline-block">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                                    alt="Google Play"
+                                    class="h-12 opacity-80 hover:opacity-100 transition-opacity duration-300">
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-6 uppercase tracking-wider">Shop</h3>
+                        <ul class="space-y-3">
+                            <li><a href="new-arrivals.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">New
+                                    Arrivals</a></li>
+                            <li><a href="bestsellers.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Best
+                                    Sellers</a></li>
+                            <li><a href="unstitched.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Unstitched</a>
+                            </li>
+                            <li><a href="ready-to-wear.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Ready to
+                                    Wear</a></li>
+                            <li><a href="bridal.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Bridal
+                                    Collection</a></li>
+                            <li><a href="sale.html"
+                                    class="text-red-400 hover:text-red-300 transition-colors duration-300">Sale</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Information -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-6 uppercase tracking-wider">Information</h3>
+                        <ul class="space-y-3">
+                            <li><a href="about.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">About Us</a>
+                            </li>
+                            <li><a href="contact.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Contact Us</a>
+                            </li>
+                            <li><a href="stores.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Store
+                                    Locator</a></li>
+                            <li><a href="size-guide.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Size Guide</a>
+                            </li>
+                            <li><a href="faq.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">FAQs</a></li>
+                            <li><a href="blog.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Blog</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Customer Service -->
+                    <div>
+                        <h3 class="text-lg font-semibold mb-6 uppercase tracking-wider">Customer Service</h3>
+                        <ul class="space-y-3">
+                            <li><a href="shipping.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Shipping
+                                    Policy</a></li>
+                            <li><a href="returns.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Returns &
+                                    Exchanges</a></li>
+                            <li><a href="privacy.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Privacy
+                                    Policy</a></li>
+                            <li><a href="terms.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Terms of
+                                    Service</a></li>
+                            <li><a href="track-order.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Track Your
+                                    Order</a></li>
+                            <li><a href="wholesale.html"
+                                    class="text-gray-400 hover:text-white transition-colors duration-300">Wholesale
+                                    Inquiries</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle Footer - Contact & Payment -->
+        <div class="border-b border-gray-800">
+            <div class="container mx-auto px-6 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Contact Info -->
+                    <div class="text-center md:text-left">
+                        <h4 class="text-lg font-semibold mb-6 flex items-center justify-center md:justify-start">
+                            <i class="fas fa-headset mr-3 text-gold-500"></i>
+                            Contact Us
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-center md:justify-start">
+                                <i class="fas fa-phone-alt text-gray-400 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">+92 300 1234567</p>
+                                    <p class="text-sm text-gray-400">Mon-Sat, 10AM-8PM</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center md:justify-start">
+                                <i class="fas fa-envelope text-gray-400 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">info@nureh.pk</p>
+                                    <p class="text-sm text-gray-400">24/7 Email Support</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center md:justify-start">
+                                <i class="fas fa-map-marker-alt text-gray-400 mr-3"></i>
+                                <div>
+                                    <p class="font-medium">DHA Phase 5, Karachi</p>
+                                    <p class="text-sm text-gray-400">Visit Our Flagship Store</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter in Footer -->
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold mb-6">Stay Updated</h4>
+                        <p class="text-gray-400 mb-6">Get exclusive offers & style tips</p>
+                        <form class="max-w-md mx-auto">
+                            <div class="flex">
+                                <input type="email" placeholder="Your email"
+                                    class="flex-1 px-4 py-3 bg-gray-900 border border-gray-700 rounded-l-lg focus:outline-none focus:border-gold-500">
+                                <button type="submit"
+                                    class="bg-gold-500 text-black px-6 py-3 rounded-r-lg font-medium hover:bg-gold-600 transition-colors duration-300">
+                                    Subscribe
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="text-center md:text-right">
+                        <h4 class="text-lg font-semibold mb-6">Secure Payment</h4>
+                        <p class="text-gray-400 mb-6">100% Secure & Encrypted</p>
+                        <div class="flex flex-wrap justify-center md:justify-end gap-4">
+                            <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                                <i class="fab fa-cc-visa text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                                <i class="fab fa-cc-mastercard text-red-600 text-xl"></i>
+                            </div>
+                            <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                                <i class="fab fa-cc-paypal text-blue-500 text-xl"></i>
+                            </div>
+                            <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                                <i class="fab fa-cc-apple-pay text-black text-xl"></i>
+                            </div>
+                            <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                                <span class="text-xs font-bold">COD</span>
+                            </div>
+                            <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                                <span class="text-xs font-bold">JazzCash</span>
+                            </div>
+                            <div class="w-12 h-8 bg-white rounded flex items-center justify-center">
+                                <span class="text-xs font-bold">EasyPaisa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-400 text-sm mb-4 md:mb-0">
+                    &copy; 2024 Nureh.pk. All rights reserved.
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <a href="sitemap.html"
+                        class="text-gray-400 hover:text-white text-sm transition-colors duration-300">Sitemap</a>
+                    <a href="privacy.html"
+                        class="text-gray-400 hover:text-white text-sm transition-colors duration-300">Privacy Policy</a>
+                    <a href="terms.html"
+                        class="text-gray-400 hover:text-white text-sm transition-colors duration-300">Terms of Use</a>
+                    <div class="flex items-center">
+                        <span class="text-gray-400 text-sm mr-2">Made with</span>
+                        <i class="fas fa-heart text-red-500"></i>
+                        <span class="text-gray-400 text-sm ml-2">in Pakistan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+   
+    <!-- ========== FOOTER ========== -->
+    <!-- Back to Top Button -->
+    <button id="back-to-top"
+        class="fixed bottom-8 right-8 w-14 h-14 bg-black text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-gray-800 transition-all duration-300 transform translate-y-20 opacity-0 z-50">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1200,
+            once: true,
+            offset: 100,
+            disable: 'mobile'
+        });
+
+        // Hero Slider
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        function showSlide(n) {
+            document.querySelectorAll('[data-slide]').forEach(slide => {
+                slide.style.opacity = '0';
+                slide.classList.remove('opacity-100');
+            });
+
+            const currentSlideElement = document.querySelector(`[data-slide="${n}"]`);
+            if (currentSlideElement) {
+                currentSlideElement.style.opacity = '1';
+                currentSlideElement.classList.add('opacity-100');
+            }
+
+            // Update dots
+            document.querySelectorAll('.slider-dot').forEach(dot => {
+                dot.classList.remove('active', 'bg-white');
+                dot.classList.add('bg-white/50');
+            });
+            const activeDot = document.querySelector(`.slider-dot[data-slide="${n}"]`);
+            if (activeDot) {
+                activeDot.classList.add('active', 'bg-white');
+                activeDot.classList.remove('bg-white/50');
+            }
+
+            currentSlide = n;
+        }
+
+        // Auto slide
+        setInterval(() => {
+            let nextSlide = currentSlide >= totalSlides ? 1 : currentSlide + 1;
+            showSlide(nextSlide);
+        }, 5000);
+
+        // Dot click events
+        document.querySelectorAll('.slider-dot').forEach(dot => {
+            dot.addEventListener('click', function () {
+                const slideNum = parseInt(this.dataset.slide);
+                showSlide(slideNum);
+            });
+        });
+
+        // Mobile Menu
+        document.getElementById('mobile-menu-button').addEventListener('click', function () {
+            const menu = document.getElementById('mobile-menu');
+            const icon = this.querySelector('i');
+
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('main-header');
+            const announcement = document.getElementById('announcement-bar');
+
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-lg', 'top-0');
+                header.classList.remove('top-8');
+                announcement.style.transform = 'translateY(-100%)';
+            } else {
+                header.classList.remove('shadow-lg');
+                header.classList.add('top-8');
+                announcement.style.transform = 'translateY(0)';
+            }
+        });
+
+        // Product hover effects
+        document.querySelectorAll('.group.relative').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px)';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        // Countdown Timer Script
+        function updateCountdown() {
+            const endDate = new Date('2024-06-30T23:59:59').getTime();
+            const now = new Date().getTime();
+            const timeLeft = endDate - now;
+
+            if (timeLeft < 0) {
+                document.getElementById('countdown').innerHTML = '<div class="text-2xl text-white">Sale Ended!</div>';
+                return;
+            }
+
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        // Tab Filtering Script
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab-btn').forEach(t => {
+                    t.classList.remove('active', 'bg-black', 'text-white');
+                    t.classList.add('text-gray-700');
+                });
+
+                // Add active class to clicked tab
+                this.classList.add('active', 'bg-black', 'text-white');
+                this.classList.remove('text-gray-700');
+
+                // Filter products
+                const category = this.dataset.category;
+                const products = document.querySelectorAll('.product-card');
+
+                products.forEach(product => {
+                    if (category === 'all' || product.dataset.category === category) {
+                        product.style.display = 'block';
+                        setTimeout(() => {
+                            product.style.opacity = '1';
+                            product.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        product.style.opacity = '0';
+                        product.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            product.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        // Animated Counter
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const increment = target / 100;
+                let current = 0;
+
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        // Trigger counters when section is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('[data-count]').parentElement.parentElement.parentElement);
+        // Testimonial Slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('#testimonial-slider > div');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        const totalTestimonials = testimonials.length;
+
+        function updateTestimonialSlider() {
+            const slider = document.getElementById('testimonial-slider');
+            const slideWidth = 100 / 3; // Show 3 at a time on desktop
+            slider.style.transform = `translateX(-${currentTestimonial * slideWidth}%)`;
+
+            // Update dots
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentTestimonial);
+                dot.classList.toggle('bg-gray-400', index === currentTestimonial);
+                dot.classList.toggle('bg-gray-300', index !== currentTestimonial);
+            });
+        }
+
+        // Navigation
+        document.getElementById('next-testimonial').addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial + 1) % (totalTestimonials - 2);
+            updateTestimonialSlider();
+        });
+
+        document.getElementById('prev-testimonial').addEventListener('click', () => {
+            currentTestimonial = (currentTestimonial - 1 + (totalTestimonials - 2)) % (totalTestimonials - 2);
+            updateTestimonialSlider();
+        });
+
+        // Dot click
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentTestimonial = index;
+                updateTestimonialSlider();
+            });
+        });
+        // Auto slide
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % (totalTestimonials - 2);
+            updateTestimonialSlider();
+        }, 5000);
+
+        // Newsletter Form
+        document.getElementById('newsletter-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Show success message
+            const successMessage = document.getElementById('success-message');
+            successMessage.classList.remove('hidden');
+            successMessage.classList.add('animate__animated', 'animate__fadeIn');
+
+            // Reset form
+            this.reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+        });
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.remove('translate-y-20', 'opacity-0');
+                backToTopBtn.classList.add('translate-y-0', 'opacity-100');
+            } else {
+                backToTopBtn.classList.remove('translate-y-0', 'opacity-100');
+                backToTopBtn.classList.add('translate-y-20', 'opacity-0');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+
+</html>

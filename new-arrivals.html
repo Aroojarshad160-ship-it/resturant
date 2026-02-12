@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Nureh</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .cart-item:hover {
+            background: #f9fafb;
+        }
+        
+        .empty-cart {
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white border-b">
+    <!-- Same Header -->
+</header>
+
+<!-- Cart Page -->
+<div class="container mx-auto px-4 py-8">
+    
+    <!-- Breadcrumb -->
+    <nav class="mb-8">
+        <ol class="flex items-center space-x-2 text-sm">
+            <li><a href="index.html" class="text-gray-500 hover:text-black">Home</a></li>
+            <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+            <li class="text-black font-medium">Shopping Cart</li>
+        </ol>
+    </nav>
+    
+    <h1 class="text-3xl md:text-4xl font-serif mb-8">Shopping Cart</h1>
+    
+    <!-- Cart Content -->
+    <div id="cart-content">
+        <!-- Cart has items -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Cart Items -->
+            <div class="lg:col-span-2">
+                <!-- Cart Header -->
+                <div class="hidden md:grid grid-cols-12 gap-4 mb-4 pb-4 border-b">
+                    <div class="col-span-6">
+                        <span class="font-medium">Product</span>
+                    </div>
+                    <div class="col-span-2 text-center">
+                        <span class="font-medium">Price</span>
+                    </div>
+                    <div class="col-span-2 text-center">
+                        <span class="font-medium">Quantity</span>
+                    </div>
+                    <div class="col-span-2 text-center">
+                        <span class="font-medium">Total</span>
+                    </div>
+                </div>
+                
+                <!-- Cart Items List -->
+                <div class="space-y-4" id="cart-items">
+                    
+                    <!-- Cart Item 1 -->
+                    <div class="cart-item bg-white p-4 md:p-6 rounded-lg border flex flex-col md:flex-row md:items-center gap-6">
+                        <!-- Product Image -->
+                        <div class="flex-shrink-0">
+                            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                                 alt="Product" 
+                                 class="w-24 h-24 md:w-32 md:h-32 object-cover rounded">
+                        </div>
+                        
+                        <!-- Product Details -->
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <div>
+                                    <h3 class="font-medium mb-1">Embroidered Silk Suit</h3>
+                                    <p class="text-gray-600 text-sm mb-2">Red | Size M | Unstitched</p>
+                                    <div class="flex items-center text-sm">
+                                        <span class="text-gray-500 mr-4">SKU: NUR-SILK-001</span>
+                                        <span class="text-green-600">
+                                            <i class="fas fa-check-circle mr-1"></i> In Stock
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Mobile Price -->
+                                <div class="md:hidden">
+                                    <div class="text-right">
+                                        <span class="font-medium">PKR 25,000</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Actions -->
+                            <div class="flex items-center justify-between mt-4">
+                                <!-- Quantity Selector -->
+                                <div class="flex items-center">
+                                    <button class="w-8 h-8 flex items-center justify-center border rounded-l hover:bg-gray-100" onclick="updateQuantity('item-1', -1)">
+                                        -
+                                    </button>
+                                    <input type="number" 
+                                           value="1" 
+                                           min="1" 
+                                           max="10" 
+                                           class="w-12 h-8 text-center border-t border-b" 
+                                           id="qty-item-1">
+                                    <button class="w-8 h-8 flex items-center justify-center border rounded-r hover:bg-gray-100" onclick="updateQuantity('item-1', 1)">
+                                        +
+                                    </button>
+                                </div>
+                                
+                                <!-- Desktop Price -->
+                                <div class="hidden md:block text-center">
+                                    <span class="font-medium">PKR 25,000</span>
+                                </div>
+                                
+                                <!-- Total & Remove -->
+                                <div class="flex items-center space-x-6">
+                                    <span class="font-medium">PKR 25,000</span>
+                                    <button class="text-red-500 hover:text-red-700" onclick="removeItem('item-1')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cart Item 2 -->
+                    <div class="cart-item bg-white p-4 md:p-6 rounded-lg border flex flex-col md:flex-row md:items-center gap-6">
+                        <!-- Similar structure for item 2 -->
+                    </div>
+                    
+                </div>
+                
+                <!-- Cart Actions -->
+                <div class="flex flex-col sm:flex-row justify-between items-center mt-8 pt-8 border-t">
+                    <a href="shop.html" class="flex items-center text-gray-600 hover:text-black mb-4 sm:mb-0">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Continue Shopping
+                    </a>
+                    
+                    <div class="flex space-x-4">
+                        <button class="px-6 py-3 border hover:bg-gray-100" onclick="clearCart()">
+                            Clear Cart
+                        </button>
+                        <button class="px-6 py-3 bg-black text-white hover:bg-gray-800" onclick="updateCart()">
+                            Update Cart
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Promo Code -->
+                <div class="mt-8 bg-white p-6 rounded-lg border">
+                    <h3 class="font-medium mb-4">Have a Promo Code?</h3>
+                    <div class="flex">
+                        <input type="text" 
+                               placeholder="Enter promo code" 
+                               class="flex-1 border rounded-l-lg px-4 py-3 focus:outline-none focus:border-black"
+                               id="promo-code">
+                        <button class="bg-black text-white px-6 py-3 rounded-r-lg hover:bg-gray-800" onclick="applyPromo()">
+                            Apply
+                        </button>
+                    </div>
+                    <div id="promo-message" class="mt-2 text-sm"></div>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-white p-6 rounded-lg border sticky top-24">
+                    <h3 class="text-xl font-serif mb-6 pb-4 border-b">Order Summary</h3>
+                    
+                    <!-- Summary Details -->
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Subtotal (2 items)</span>
+                            <span class="font-medium">PKR 45,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Shipping</span>
+                            <span class="text-green-600">Free</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Tax</span>
+                            <span>PKR 4,500</span>
+                        </div>
+                        <div class="flex justify-between border-t pt-4">
+                            <span class="text-gray-600">Promo Discount</span>
+                            <span class="text-red-600">- PKR 2,000</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Total -->
+                    <div class="flex justify-between text-xl font-bold mb-8 pb-6 border-b">
+                        <span>Total</span>
+                        <span>PKR 47,500</span>
+                    </div>
+                    
+                    <!-- Checkout Button -->
+                    <button class="w-full bg-black text-white py-4 font-medium hover:bg-gray-800 mb-4" onclick="proceedToCheckout()">
+                        Proceed to Checkout
+                    </button>
+                    
+                    <!-- Payment Methods -->
+                    <div class="text-center mb-6">
+                        <p class="text-gray-600 text-sm mb-3">We Accept</p>
+                        <div class="flex justify-center space-x-4">
+                            <i class="fab fa-cc-visa text-2xl text-blue-600"></i>
+                            <i class="fab fa-cc-mastercard text-2xl text-red-600"></i>
+                            <i class="fab fa-cc-paypal text-2xl text-blue-500"></i>
+                            <span class="text-xs font-bold border px-2 py-1">COD</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Info -->
+                    <div class="text-center text-sm text-gray-600">
+                        <p class="flex items-center justify-center mb-2">
+                            <i class="fas fa-lock mr-2"></i>
+                            Secure Checkout
+                        </p>
+                        <p>Your personal information is protected</p>
+                    </div>
+                </div>
+                
+                <!-- Need Help -->
+                <div class="mt-6 bg-white p-6 rounded-lg border">
+                    <h4 class="font-medium mb-4">Need Help?</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-gray-500 mr-3"></i>
+                            <div>
+                                <p class="font-medium">+92 300 1234567</p>
+                                <p class="text-sm text-gray-600">Mon-Sat, 10AM-8PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-comment text-gray-500 mr-3"></i>
+                            <div>
+                                <p class="font-medium">Live Chat</p>
+                                <p class="text-sm text-gray-600">Available 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Empty Cart State -->
+    <div id="empty-cart" class="hidden empty-cart">
+        <div class="text-center py-16">
+            <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-6"></i>
+            <h3 class="text-2xl font-medium mb-4">Your Cart is Empty</h3>
+            <p class="text-gray-600 mb-8 max-w-md mx-auto">
+                Looks like you haven't added any items to your cart yet. Start shopping to fill it with amazing products!
+            </p>
+            <a href="shop.html" class="inline-block bg-black text-white px-8 py-3 font-medium hover:bg-gray-800">
+                Start Shopping
+            </a>
+        </div>
+        
+        <!-- Recommended Products -->
+        <div class="mt-16">
+            <h3 class="text-2xl font-serif mb-8 text-center">You Might Also Like</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Recommended products -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <!-- Same Footer -->
+</footer>
+
+<script>
+    // Cart Management
+    let cartItems = [
+        {
+            id: 'item-1',
+            name: 'Embroidered Silk Suit',
+            price: 25000,
+            quantity: 1,
+            color: 'Red',
+            size: 'M',
+            sku: 'NUR-SILK-001',
+            image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80',
+            inStock: true
+        },
+        {
+            id: 'item-2',
+            name: 'Digital Print Lawn',
+            price: 12500,
+            quantity: 1,
+            color: 'Blue',
+            size: 'L',
+            sku: 'NUR-LAWN-045',
+            image: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80',
+            inStock: true
+        }
+    ];
+    
+    // Update quantity
+    function updateQuantity(itemId, change) {
+        const item = cartItems.find(item => item.id === itemId);
+        if (item) {
+            const newQty = item.quantity + change;
+            if (newQty >= 1 && newQty <= 10) {
+                item.quantity = newQty;
+                document.getElementById(`qty-${itemId}`).value = newQty;
+                updateCartTotals();
+            }
+        }
+    }
+    
+    // Remove item
+    function removeItem(itemId) {
+        cartItems = cartItems.filter(item => item.id !== itemId);
+        
+        // Update UI
+        const itemElement = document.querySelector(`[data-item="${itemId}"]`);
+        if (itemElement) {
+            itemElement.style.opacity = '0';
+            itemElement.style.transform = 'translateX(-20px)';
+            setTimeout(() => {
+                itemElement.remove();
+                if (cartItems.length === 0) {
+                    showEmptyCart();
+                } else {
+                    updateCartTotals();
+                }
+            }, 300);
+        }
+    }
+    
+    // Clear cart
+    function clearCart() {
+        if (confirm('Are you sure you want to clear your cart?')) {
+            cartItems = [];
+            showEmptyCart();
+        }
+    }
+    
+    // Update cart
+    function updateCart() {
+        // Update quantities from inputs
+        cartItems.forEach(item => {
+            const qtyInput = document.getElementById(`qty-${item.id}`);
+            if (qtyInput) {
+                item.quantity = parseInt(qtyInput.value);
+            }
+        });
+        
+        updateCartTotals();
+        
+        // Show success message
+        showNotification('Cart updated successfully!');
+    }
+    
+    // Update totals
+    function updateCartTotals() {
+        let subtotal = 0;
+        cartItems.forEach(item => {
+            subtotal += item.price * item.quantity;
+        });
+        
+        const tax = subtotal * 0.10; // 10% tax
+        const shipping = subtotal > 5000 ? 0 : 500; // Free shipping above 5000
+        const total = subtotal + tax + shipping;
+        
+        // Update UI
+        document.getElementById('subtotal').textContent = `PKR ${subtotal.toLocaleString()}`;
+        document.getElementById('tax').textContent = `PKR ${tax.toLocaleString()}`;
+        document.getElementById('shipping').textContent = shipping === 0 ? 'Free' : `PKR ${shipping.toLocaleString()}`;
+        document.getElementById('total').textContent = `PKR ${total.toLocaleString()}`;
+        
+        // Update item totals
+        cartItems.forEach(item => {
+            const totalElement = document.getElementById(`total-${item.id}`);
+            if (totalElement) {
+                totalElement.textContent = `PKR ${(item.price * item.quantity).toLocaleString()}`;
+            }
+        });
+    }
+    
+    // Apply promo code
+    function applyPromo() {
+        const promoCode = document.getElementById('promo-code').value;
+        const messageElement = document.getElementById('promo-message');
+        
+        // Simple promo validation
+        const validPromos = {
+            'NUREH10': 0.10, // 10% off
+            'WELCOME15': 0.15, // 15% off
+            'FREESHIP': 'freeship' // Free shipping
+        };
+        
+        if (promoCode.toUpperCase() in validPromos) {
+            messageElement.innerHTML = '<span class="text-green-600">Promo code applied successfully!</span>';
+            // Apply discount logic here
+        } else {
+            messageElement.innerHTML = '<span class="text-red-600">Invalid promo code</span>';
+        }
+    }
+    
+    // Proceed to checkout
+    function proceedToCheckout() {
+        if (cartItems.length === 0) {
+            alert('Your cart is empty!');
+            return;
+        }
+        
+        // Save cart to localStorage
+        localStorage.setItem('nurehCart', JSON.stringify(cartItems));
+        
+        // Redirect to checkout
+        window.location.href = 'checkout.html';
+    }
+    
+    // Show empty cart
+    function showEmptyCart() {
+        document.getElementById('cart-content').style.display = 'none';
+        document.getElementById('empty-cart').classList.remove('hidden');
+    }
+    
+    // Show notification
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.className = 'fixed top-24 right-8 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            setTimeout(() => {
+                document.body.removeChild(notification);
+            }, 300);
+        }, 3000);
+    }
+    
+    // Initialize cart on load
+    document.addEventListener('DOMContentLoaded', function() {
+        if (cartItems.length === 0) {
+            showEmptyCart();
+        } else {
+            updateCartTotals();
+        }
+    });
+</script>
+</body>
+</html>

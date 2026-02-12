@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unstitched Fabrics - Nureh Luxury Fashion</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .fabric-card {
+            transition: all 0.4s ease;
+        }
+        
+        .fabric-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .fabric-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .fabric-detail.open {
+            max-height: 500px;
+        }
+        
+        .fabric-swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .fabric-swatch:hover {
+            transform: scale(1.2);
+        }
+        
+        .fabric-swatch.active {
+            border: 2px solid #000;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-900">
+
+<!-- Header -->
+<header class="sticky top-0 z-40 bg-white border-b">
+    <!-- Same as homepage -->
+</header>
+
+<!-- Unstitched Hero -->
+<section class="relative h-[50vh] overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+             alt="Unstitched Fabrics Hero" 
+             class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent"></div>
+    </div>
+    
+    <div class="relative h-full flex items-center">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl md:text-7xl font-serif text-white mb-6">Unstitched Fabrics</h1>
+                <p class="text-xl text-white/80 mb-8">
+                    Premium fabrics for your perfect custom outfit. Create your dream dress with our exquisite collections.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#collections" class="inline-block bg-white text-black px-8 py-4 font-medium hover:bg-gray-100">
+                        Browse Collections
+                    </a>
+                    <button class="inline-block border-2 border-white text-white px-8 py-4 font-medium hover:bg-white hover:text-black">
+                        <i class="fas fa-ruler mr-2"></i> Size Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fabric Education -->
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-serif mb-4">Understanding Fabrics</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto">
+                Choose the perfect fabric for your needs. Each fabric has unique characteristics that determine its drape, comfort, and suitability.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-leaf text-3xl text-green-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Lawn</h4>
+                <p class="text-gray-600 text-sm">Lightweight, breathable, perfect for summer</p>
+                <button class="mt-4 text-sm text-blue-600 hover:text-blue-800" onclick="showFabricDetail('lawn')">
+                    Learn More
+                </button>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-gem text-3xl text-purple-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Silk</h4>
+                <p class="text-gray-600 text-sm">Luxurious, smooth, perfect for formal wear</p>
+                <button class="mt-4 text-sm text-blue-600 hover:text-blue-800" onclick="showFabricDetail('silk')">
+                    Learn More
+                </button>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-wind text-3xl text-blue-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Chiffon</h4>
+                <p class="text-gray-600 text-sm">Sheer, flowing, elegant for overlay</p>
+                <button class="mt-4 text-sm text-blue-600 hover:text-blue-800" onclick="showFabricDetail('chiffon')">
+                    Learn More
+                </button>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-tree text-3xl text-brown-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Linen</h4>
+                <p class="text-gray-600 text-sm">Natural, textured, ideal for casual wear</p>
+                <button class="mt-4 text-sm text-blue-600 hover:text-blue-800" onclick="showFabricDetail('linen')">
+                    Learn More
+                </button>
+            </div>
+        </div>
+        
+        <!-- Fabric Details -->
+        <div id="fabric-details" class="mt-12 space-y-6">
+            <!-- Details will be inserted here by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<!-- Unstitched Collections -->
+<section class="py-24" id="collections">
+    <div class="container mx-auto px-6">
+        
+        <!-- Collection Tabs -->
+        <div class="flex flex-wrap gap-4 mb-12">
+            <button class="px-6 py-3 border rounded-full hover:bg-gray-50 active" data-collection="all">
+                All Fabrics
+            </button>
+            <button class="px-6 py-3 border rounded-full hover:bg-gray-50" data-collection="lawn">
+                Premium Lawn
+            </button>
+            <button class="px-6 py-3 border rounded-full hover:bg-gray-50" data-collection="silk">
+                Pure Silk
+            </button>
+            <button class="px-6 py-3 border rounded-full hover:bg-gray-50" data-collection="chiffon">
+                Chiffon & Georgette
+            </button>
+            <button class="px-6 py-3 border rounded-full hover:bg-gray-50" data-collection="linen">
+                Linen & Cotton
+            </button>
+            <button class="px-6 py-3 border rounded-full hover:bg-gray-50" data-collection="embroidered">
+                Embroidered
+            </button>
+            <button class="px-6 py-3 border rounded-full hover:bg-gray-50" data-collection="printed">
+                Digital Printed
+            </button>
+        </div>
+        
+        <!-- Fabric Collections Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="fabrics-grid">
+            
+            <!-- Fabric 1 - Lawn -->
+            <div class="fabric-card bg-white rounded-lg overflow-hidden border" data-collection="lawn">
+                <div class="relative h-64">
+                    <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Floral Lawn" 
+                         class="w-full h-full object-cover">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-green-500 text-white text-xs px-3 py-1 rounded">
+                            Best Seller
+                        </span>
+                    </div>
+                    
+                    <!-- Color Swatches -->
+                    <div class="absolute bottom-4 left-4">
+                        <div class="flex">
+                            <span class="fabric-swatch bg-red-500 active"></span>
+                            <span class="fabric-swatch bg-blue-500"></span>
+                            <span class="fabric-swatch bg-green-500"></span>
+                            <span class="fabric-swatch bg-yellow-500"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-medium">Floral Print Lawn</h3>
+                            <p class="text-sm text-gray-600">3-Piece Unstitched</p>
+                        </div>
+                        <span class="text-lg font-medium">PKR 8,500</span>
+                    </div>
+                    
+                    <div class="text-sm text-gray-600 mb-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-weight-hanging text-gray-400 mr-2"></i>
+                            <span>Fabric Weight: Light</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-ruler-combined text-gray-400 mr-2"></i>
+                            <span>Yardage: 5.5 meters</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-black text-white py-3 text-sm font-medium hover:bg-gray-800">
+                            Add to Cart
+                        </button>
+                        <button class="w-12 border flex items-center justify-center hover:bg-gray-50">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Quick Info -->
+                    <div class="mt-4 pt-4 border-t text-xs text-gray-500">
+                        <div class="flex justify-between">
+                            <span>Care: Machine Wash</span>
+                            <span>SKU: NUR-LAWN-045</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fabric 2 - Silk -->
+            <div class="fabric-card bg-white rounded-lg overflow-hidden border" data-collection="silk">
+                <div class="relative h-64">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Pure Silk" 
+                         class="w-full h-full object-cover">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-purple-600 text-white text-xs px-3 py-1 rounded">
+                            Luxury
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-medium">Pure Silk Fabric</h3>
+                            <p class="text-sm text-gray-600">With Zari Border</p>
+                        </div>
+                        <span class="text-lg font-medium">PKR 25,000</span>
+                    </div>
+                    
+                    <div class="text-sm text-gray-600 mb-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-weight-hanging text-gray-400 mr-2"></i>
+                            <span>Fabric Weight: Medium</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-ruler-combined text-gray-400 mr-2"></i>
+                            <span>Yardage: 6 meters</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-black text-white py-3 text-sm font-medium hover:bg-gray-800">
+                            Add to Cart
+                        </button>
+                        <button class="w-12 border flex items-center justify-center hover:bg-gray-50">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t text-xs text-gray-500">
+                        <div class="flex justify-between">
+                            <span>Care: Dry Clean Only</span>
+                            <span>SKU: NUR-SILK-012</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fabric 3 - Embroidered -->
+            <div class="fabric-card bg-white rounded-lg overflow-hidden border" data-collection="embroidered">
+                <div class="relative h-64">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Embroidered Fabric" 
+                         class="w-full h-full object-cover">
+                    
+                    <div class="absolute top-4 right-4">
+                        <span class="bg-red-500 text-white text-xs px-3 py-1 rounded">
+                            Handmade
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-medium">Hand Embroidered</h3>
+                            <p class="text-sm text-gray-600">Chiffon with Resham Work</p>
+                        </div>
+                        <div>
+                            <span class="text-lg font-medium">PKR 18,500</span>
+                            <span class="text-gray-400 line-through text-sm ml-2">PKR 25,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="text-sm text-gray-600 mb-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-weight-hanging text-gray-400 mr-2"></i>
+                            <span>Fabric Weight: Light</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-ruler-combined text-gray-400 mr-2"></i>
+                            <span>Yardage: 5 meters</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-black text-white py-3 text-sm font-medium hover:bg-gray-800">
+                            Add to Cart
+                        </button>
+                        <button class="w-12 border flex items-center justify-center hover:bg-gray-50">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t text-xs text-gray-500">
+                        <div class="flex justify-between">
+                            <span>Care: Dry Clean Only</span>
+                            <span>SKU: NUR-EMB-078</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fabric 4 - Printed -->
+            <div class="fabric-card bg-white rounded-lg overflow-hidden border" data-collection="printed">
+                <div class="relative h-64">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Digital Print" 
+                         class="w-full h-full object-cover">
+                    
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-blue-500 text-white text-xs px-3 py-1 rounded">
+                            New Arrival
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="font-medium">Digital Print Lawn</h3>
+                            <p class="text-sm text-gray-600">Contemporary Patterns</p>
+                        </div>
+                        <span class="text-lg font-medium">PKR 7,900</span>
+                    </div>
+                    
+                    <div class="text-sm text-gray-600 mb-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-weight-hanging text-gray-400 mr-2"></i>
+                            <span>Fabric Weight: Light</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-ruler-combined text-gray-400 mr-2"></i>
+                            <span>Yardage: 5.5 meters</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-black text-white py-3 text-sm font-medium hover:bg-gray-800">
+                            Add to Cart
+                        </button>
+                        <button class="w-12 border flex items-center justify-center hover:bg-gray-50">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t text-xs text-gray-500">
+                        <div class="flex justify-between">
+                            <span>Care: Machine Wash</span>
+                            <span>SKU: NUR-PRN-123</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Add more fabric cards as needed -->
+        </div>
+        
+        <!-- Load More -->
+        <div class="text-center mt-16">
+            <button class="px-10 py-4 border-2 border-black hover:bg-black hover:text-white transition-all duration-300">
+                View More Fabrics
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Tailoring Services -->
+<section class="py-24 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-serif mb-6">Need Tailoring Services?</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto">
+                We partner with trusted tailors across Pakistan to ensure your fabric is transformed into a perfect outfit.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-search text-3xl text-blue-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Find a Tailor</h4>
+                <p class="text-gray-600">Browse our network of certified tailors in your city</p>
+                <button class="mt-4 text-blue-600 hover:text-blue-800">
+                    Search Tailors →
+                </button>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-tools text-3xl text-green-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Tailoring Guide</h4>
+                <p class="text-gray-600">Learn about stitching styles, measurements, and timelines</p>
+                <button class="mt-4 text-blue-600 hover:text-blue-800">
+                    View Guide →
+                </button>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-question-circle text-3xl text-purple-500"></i>
+                </div>
+                <h4 class="text-xl font-serif mb-3">Need Help?</h4>
+                <p class="text-gray-600">Our style consultants can help you choose the perfect fabric</p>
+                <button class="mt-4 text-blue-600 hover:text-blue-800">
+                    Consult Expert →
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fabric Details Content -->
+<div class="hidden">
+    <!-- Lawn Detail -->
+    <div id="lawn-detail" class="fabric-detail">
+        <div class="bg-white p-6 rounded-lg border">
+            <h4 class="text-xl font-medium mb-4">Premium Lawn Fabric</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h5 class="font-medium mb-2">Characteristics</h5>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Lightweight and breathable</li>
+                        <li>Perfect for hot weather</li>
+                        <li>Easy to maintain</li>
+                        <li>Available in various prints</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-medium mb-2">Best For</h5>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Summer outfits</li>
+                        <li>Daily wear</li>
+                        <li>Casual occasions</li>
+                        <li>Office wear</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Silk Detail -->
+    <div id="silk-detail" class="fabric-detail">
+        <div class="bg-white p-6 rounded-lg border">
+            <h4 class="text-xl font-medium mb-4">Pure Silk Fabric</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h5 class="font-medium mb-2">Characteristics</h5>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Luxurious and smooth texture</li>
+                        <li>Natural sheen and drape</li>
+                        <li>Breathable and comfortable</li>
+                        <li>Requires special care</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-medium mb-2">Best For</h5>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Weddings and formal events</li>
+                        <li>Evening wear</li>
+                        <li>Bridal outfits</li>
+                        <li>Special occasions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add other fabric details similarly -->
+</div>
+
+<!-- Footer -->
+<footer>
+    <!-- Same as homepage -->
+</footer>
+
+<script>
+    // Fabric Education Toggle
+    function showFabricDetail(fabricType) {
+        const detailsContainer = document.getElementById('fabric-details');
+        const detailElement = document.getElementById(`${fabricType}-detail`);
+        
+        // Remove all open classes
+        document.querySelectorAll('.fabric-detail').forEach(detail => {
+            detail.classList.remove('open');
+        });
+        
+        // Clear container and add selected detail
+        detailsContainer.innerHTML = '';
+        if (detailElement) {
+            const clone = detailElement.cloneNode(true);
+            clone.classList.add('open');
+            detailsContainer.appendChild(clone);
+        }
+    }
+    
+    // Collection Filter
+    document.querySelectorAll('[data-collection]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Update active button
+            document.querySelectorAll('[data-collection]').forEach(b => {
+                b.classList.remove('active', 'bg-black', 'text-white');
+                b.classList.add('border', 'text-gray-900');
+            });
+            this.classList.add('active', 'bg-black', 'text-white');
+            this.classList.remove('border', 'text-gray-900');
+            
+            // Filter fabrics
+            const collection = this.dataset.collection;
+            const fabrics = document.querySelectorAll('.fabric-card');
+            
+            fabrics.forEach(fabric => {
+                if (collection === 'all' || fabric.dataset.collection === collection) {
+                    fabric.style.display = 'block';
+                    setTimeout(() => {
+                        fabric.style.opacity = '1';
+                    }, 10);
+                } else {
+                    fabric.style.opacity = '0';
+                    setTimeout(() => {
+                        fabric.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    });
+    
+    // Color Swatch Selection
+    document.querySelectorAll('.fabric-swatch').forEach(swatch => {
+        swatch.addEventListener('click', function() {
+            const parent = this.parentElement;
+            parent.querySelectorAll('.fabric-swatch').forEach(s => {
+                s.classList.remove('active');
+            });
+            this.classList.add('active');
+        });
+    });
+    
+    // Initialize with Lawn detail
+    document.addEventListener('DOMContentLoaded', function() {
+        showFabricDetail('lawn');
+    });
+</script>
+</body>
+</html>
